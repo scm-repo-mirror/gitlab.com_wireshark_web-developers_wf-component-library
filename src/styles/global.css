@@ -1,0 +1,111 @@
+@import url("https://use.typekit.net/nvp0lhj.css");
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu+Sans+Mono:ital,wght@0,400..700;1,400..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --color-foreground: var(--theme-color-foreground);
+    --color-background: var(--theme-color-background);
+}
+
+@theme {
+    --font-sans: 'Ubuntu Sans Mono', monospace;
+    --font-serif: 'Magistral', sans-serif;
+    --font-mono: 'Ubuntu Sans Mono', monospace;
+
+    --font-magistral: 'Magistral', sans-serif;
+    --font-ubuntu-sans: 'Ubuntu', sans-serif;
+
+    --color-action: var(--theme-color-action);
+    --color-action-inverted: var(--theme-color-action-inverted);
+    --color-action-hover: var(--theme-color-action-hover);
+    --color-action-disabled: var(--theme-color-action-disabled);
+    --color-action-disabled-text: var(--theme-color-action-disabled-text);
+    --color-text: var(--theme-color-text);
+    --color-text-brighter: var(--theme-color-text-brighter);
+    --color-text-headline: var(--theme-color-text-headline);
+    --color-error: var(--theme-color-error);
+    --color-text-inverted: var(--theme-color-text-inverted);
+    --color-border: var(--theme-color-border);
+    --color-border-card: var(--theme-color-border-card);
+    --color-background: var(--theme-color-background);
+    --color-background-inverted: var(--theme-color-background-inverted);
+    --color-background-cards: var(--theme-color-background-cards);
+}
+
+@layer base {
+    [data-theme="light"] {
+        --theme-color-action:#0052FF;
+        --theme-color-action-inverted:#A7C6EB;
+        --theme-color-action-hover:#0038A8;
+        --theme-color-action-disabled:#D1D8E0;
+        --theme-color-action-disabled-text:#A3ADB9;
+        --theme-color-text:#254676;
+        --theme-color-text-brighter:#688ECF;
+        --theme-color-text-headline:#395DAA;
+        --theme-color-error:#F70404;
+        --theme-color-text-inverted:#FFFFFF;
+        --theme-color-border:#A3ADB9;
+        --theme-color-border-card:#395DAA;
+        --theme-color-background:#F5F5F5;
+        --theme-color-background-inverted:#162F5E;
+        --theme-color-background-cards:#F5F5F5;
+    }
+
+    [data-theme="dark"] {
+        --theme-color-action: #338AFF;
+        --theme-color-action-inverted: #338AFF;
+        --theme-color-action-hover: #0052FF;
+        --theme-color-action-disabled: #A3ADB9;
+        --theme-color-action-disabled-text: #D1D8E0;
+        --theme-color-text: #FFFFFF;
+        --theme-color-text-brighter: #D1D8E0;
+        --theme-color-text-headline: #80B8FF;
+        --theme-color-error: #F70404;
+        --theme-color-text-inverted: #FFFFFF;
+        --theme-color-border: #A3ADB9;
+        --theme-color-border-card: #A7C6EB;
+        --theme-color-background: #020A15;
+        --theme-color-background-inverted: #162F5E;
+        --theme-color-background-cards: #395DAA;
+    }
+
+    * {
+        line-height: 125%;
+        font-family: var(--font-ubuntu-sans);
+    }
+
+    .heading-hero {
+      font-size: var(--text-8xl); /* 6rem / 96px */
+      line-height: 100%;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-magistral);
+        font-weight: 800;
+    }
+
+    h1 {
+      font-size: var(--text-5xl); /* 3rem / 48px */
+    }
+    h2 {
+      font-size: 2.5rem; /* 40px */
+    }
+    h3 {
+      font-size: 2rem; /* 32px */
+    }
+    h4 {
+        font-size: var(--text-2xl); /* 1.5rem / 24px */
+    }
+    h5 {
+        font-size: var(--text-xl); /* 1.25rem / 20px */
+    }
+    h6 {
+        font-size: var(--text-base); /* 1rem / 16px */
+        line-height: 100%;
+    }
+
+    p {
+        font-family: var(--font-ubuntu-sans);
+        font-size: var(--text-base); /* 1rem / 16px */
+    }
+}

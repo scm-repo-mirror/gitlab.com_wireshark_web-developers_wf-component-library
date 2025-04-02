@@ -1,0 +1,35 @@
+---
+const {
+  as: As = 'div',
+  show = 'content',
+  variant,
+  size,
+  align,
+  color,
+  muted,
+  ...rest
+} = Astro.props
+
+const slot = await Astro.slots.render('default')
+const render = show === 'content' ? slot?.trim().length > 0 : show
+---
+
+{
+    render && (
+      <As
+        class:list={[
+          {
+            open,
+            muted,
+            [`size-${size}`]: size,
+            [`color-${color}`]: color,
+            [`variant-${variant}`]: variant,
+            [`align-${align}`]: align,
+          },
+        ]}
+        {...rest}
+      >
+        <Fragment set:html={slot} />
+      </As>
+    )
+  }
