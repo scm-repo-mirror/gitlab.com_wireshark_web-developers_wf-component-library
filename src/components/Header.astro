@@ -1,0 +1,56 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Element from './Element.astro'
+
+interface Props
+  extends HTMLAttributes<'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'> {
+  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+  size?:
+    | 'hero'
+    | undefined
+}
+
+const { as, ...rest } = Astro.props
+---
+
+<Element
+  class:list="heading"
+  {as}
+  {...rest}
+>
+  <slot />
+</Element>
+
+<style is:global>
+  h1, h2, h3, h4, h5, h6 {
+    @apply scroll-mt-20 leading-[125%];
+  }
+
+  h1 &.size-hero {
+    @apply text-7xl; sm:text-5xl leading-[100%];
+  }
+
+  h1 {
+    @apply text-5xl; sm:text-[2rem];
+  }
+
+  h2 {
+    @apply text-[2.5rem]; sm:text-2xl;
+  }
+
+  h3 {
+    @apply text-[2rem]; sm:text-xl;
+  }
+
+  h4 {
+    @apply text-2xl; sm:text-lg;
+  }
+
+  h5 {
+    @apply text-xl; sm:text-base;
+  }
+
+  h6 {
+    @apply text-base leading-[100%];
+  }
+</style>
