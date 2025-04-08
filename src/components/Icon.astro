@@ -1,0 +1,54 @@
+---
+import Element from './Element.astro'
+import type { HTMLAttributes } from 'astro/types'
+
+interface Props extends HTMLAttributes<'svg'> {
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'huge' | undefined
+  color?: string | undefined
+  name: string | undefined
+}
+
+const { size = 'md', color = "var(--color-action)", name, ...rest } = Astro.props
+
+const icons = await Astro.glob("/src/assets/icons/*").then(files => {
+  return files.map(file => file.default);
+});
+
+const FoundIcon = icons.find(icon => icon.src.includes(name));
+---
+
+<Element
+  class="icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={`0 0 ${FoundIcon.width} ${FoundIcon.height}`}
+  as="svg"
+  {size}
+  stroke={size === 'huge' ? 'var(--color-text-brighter)' : color}
+  overflow="visible"
+  {...rest}
+>
+  <FoundIcon />
+</Element>
+
+<style>
+  @reference "../styles/global.css";
+  .size-sm {
+    @apply w-3;
+  }
+
+  .size-md {
+    @apply w-4;
+  }
+
+  .size-lg {
+    @apply w-5;
+  }
+
+  .size-xl {
+    @apply w-6;
+  }
+
+  .size-huge {
+    @apply w-20;
+  }
+</style>

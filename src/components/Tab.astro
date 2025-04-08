@@ -13,7 +13,7 @@ interface Props extends HTMLAttributes<'input'> {
 const { label, name, checked, id, ...rest } = Astro.props
 ---
 
-<div class="border-b border-b-action px-3">
+<div class="border-b border-b-action hover:border-b-action-hover px-3">
   <Element
   class:list={["radio-input", "peer", "tab-element", [{ checked: checked }]]}
   as="input"
@@ -37,7 +37,7 @@ const { label, name, checked, id, ...rest } = Astro.props
   @reference "../styles/global.css";
 
   .tab {
-    @apply hover:cursor-pointer p-2 rounded-lg rounded-b-none border-action border font-magistral border-b-0
+    @apply hover:cursor-pointer p-2 rounded-lg rounded-b-none border-action text-action hover:border-action-hover hover:text-action-hover border font-magistral border-b-0
   }
 
   .tab-element {
@@ -49,7 +49,7 @@ const { label, name, checked, id, ...rest } = Astro.props
   }
 
   [type="radio"]:checked + label {
-    @apply bg-action z-20 text-white;
+    @apply bg-action hover:bg-action-hover z-20 text-white;
   }
 
   .content {
