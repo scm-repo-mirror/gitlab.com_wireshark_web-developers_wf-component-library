@@ -1,0 +1,58 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Element from './Element.astro'
+import Label from './Label.astro'
+
+interface Props extends HTMLAttributes<'input'> {
+  checked?: boolean | undefined;
+  label: string;
+  id: string;
+  name: string;
+}
+
+const { label, name, checked, id, ...rest } = Astro.props
+---
+
+<div class="border-b border-b-action px-3">
+  <Element
+  class:list={["radio-input", "peer", "tab-element", [{ checked: checked }]]}
+  as="input"
+  type="radio"
+  show={id}
+  {checked}
+  {id}
+  {name}
+  {...rest}
+  />
+  <Label
+    class:list={["tab", "block"]}
+    for={id}
+  >
+    <Fragment set:html={label} />
+  </Label>
+  <div class="content hidden peer-checked:block"><slot/></div>
+</div>
+
+<style>
+  @reference "../styles/global.css";
+
+  .tab {
+    @apply hover:cursor-pointer p-2 rounded-lg rounded-b-none border-action border font-magistral border-b-0
+  }
+
+  .tab-element {
+    @apply text-text relative;
+  }
+
+  [type="radio"] {
+    @apply hidden;
+  }
+
+  [type="radio"]:checked + label {
+    @apply bg-action z-20 text-white;
+  }
+
+  .content {
+    @apply items-center justify-center text-center w-full absolute right-0 top-15 z-0 bg-background;
+  }
+</style>

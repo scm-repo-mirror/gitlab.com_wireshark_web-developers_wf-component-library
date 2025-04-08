@@ -1,7 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types'
 import Element from './Element.astro'
-
 interface Props
   extends HTMLAttributes<'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'> {
   as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
@@ -10,7 +9,7 @@ interface Props
     | undefined
 }
 
-const { as, ...rest } = Astro.props
+const { as = "h1", ...rest } = Astro.props
 ---
 
 <Element
@@ -21,13 +20,14 @@ const { as, ...rest } = Astro.props
   <slot />
 </Element>
 
-<style is:global>
+<style>
+  @reference "../styles/global.css";
   h1, h2, h3, h4, h5, h6 {
-    @apply scroll-mt-20 leading-[125%];
+    @apply leading-[125%] tracking-[5%] text-text-headline;
   }
 
-  h1 &.size-hero {
-    @apply text-7xl; sm:text-5xl leading-[100%];
+  h1.size-hero {
+    @apply text-7xl; sm:text-5xl leading-[100%] font-extrabold;
   }
 
   h1 {

@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Element from './Element.astro'
+
+interface Props extends HTMLAttributes<'label'> {
+  color?: 'default' | 'brighter' | undefined
+  disabled?: boolean | undefined
+}
+
+const { color = 'default', ...rest } = Astro.props
+---
+
+<Element
+  class:list="label"
+  as="label"
+  {color}
+  {...rest}
+>
+  <slot />
+</Element>
+
+<style>
+  @reference "../styles/global.css";
+  
+  .label {
+    @apply text-base text-text;
+  }
+
+  .color-brighter {
+    @apply text-text-brighter;
+  }
+</style>

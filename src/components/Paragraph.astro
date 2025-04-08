@@ -1,0 +1,47 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Element from './Element.astro'
+
+interface Props extends HTMLAttributes<'p'> {
+  size?: 'xs' | 'sm' | 'md' | 'lg' | undefined
+  muted?: boolean | undefined
+  text?: string | undefined
+}
+
+const { text, size = "md", ...rest } = Astro.props
+
+---
+
+<Element
+  class:list="paragraph"
+  as="p"
+  size={size}
+  {...rest}
+>
+  <Fragment set:html={text} />
+  <slot />
+</Element>
+
+<style>
+  @reference "../styles/global.css";
+
+  p {
+    @apply text-text
+  }
+
+  p.size-xs {
+    @apply text-xs;
+  }
+
+  p.size-sm {
+    @apply text-sm;
+  }
+
+  p.size-md {
+    @apply text-base sm:text-sm;
+  }
+
+  p.size-lg {
+    @apply text-2xl sm:text-lg leading-[150%];
+  }
+</style>

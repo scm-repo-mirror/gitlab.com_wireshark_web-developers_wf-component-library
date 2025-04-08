@@ -1,0 +1,70 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Element from './Element.astro'
+import Label from './Label.astro'
+
+interface Props extends HTMLAttributes<'input'> {
+  disabled?: boolean | undefined
+  label?: string | undefined
+}
+
+const { label, name = label, disabled, id = name, ...rest } = Astro.props
+---
+
+<Label
+  class:list={["checkbox"]}
+  for={id}
+>
+  <Element
+    class:list={["checkbox-input", "peer", [{ disabled: disabled }]]}
+    as="input"
+    type="checkbox"
+    show={id}
+    {id}
+    {name}
+    {disabled}
+    {...rest}
+  />
+  <svg
+  class="
+    absolute 
+    w-4 h-4
+    left-1
+    top-1/2
+    -translate-y-1/2
+    bottom-0
+    hidden peer-checked:block
+    pointer-events-none"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke={disabled ? "grey" : "white"}
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+  <Fragment set:html={label} />
+</Label>
+
+<style>
+  @reference "../styles/global.css";
+
+  .checkbox {
+    @apply relative flex items-center gap-2;
+  }
+
+  input {
+    @apply relative shrink-0 appearance-none w-6 h-6 border rounded-sm checked:border-0
+  }
+
+  .checkbox-input {
+     @apply border-action bg-white checked:bg-action
+  }
+
+  .disabled {
+    @apply cursor-not-allowed checked:bg-action-disabled bg-transparent border-action-disabled;
+  }
+
+</style>
