@@ -6,6 +6,8 @@ import Checkbox from '../components/Checkbox.astro';
 import Tab from '../components/Tab.astro';
 import TabContainer from '../components/TabContainer.astro';
 import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
@@ -50,5 +52,68 @@ import Icon from '../components/Icon.astro';
 		<Icon name="chevron-down"></Icon>
 		<Icon name="arrow-up-right"></Icon>
 		<Icon name="arrow-up-right" size="huge"></Icon>
+	</div>
+	<div class="p-4 gap-4">
+		<div class="flex gap-2 p-2">
+			<Button size="sm" iconName="arrow-up-right" text='Small Button Primary' />
+			<Button size="sm" variant="secondary" iconName="arrow-up-right" text='Small Button Secondary' />
+			<Button size="sm" variant="link" iconName="arrow-up-right" text='Small Button Link' />
+		</div>
+		<div class="flex gap-2 p-2">
+			<Button size="sm" disabled iconName="arrow-up-right" text='Small Button Primary Disabled' />
+			<Button size="sm" disabled variant="secondary" iconName="arrow-up-right" text='Small Button Secondary Disabled' />
+			<Button size="sm" disabled variant="link" iconName="arrow-up-right" text='Small Button Link Disabled' />
+		</div>
+		<div class="flex gap-2 p-2">
+			<Button iconName="arrow-up-right" text='Medium Button Primary' />
+			<Button variant="secondary" iconName="arrow-up-right" text='Medium Button Secondary' />
+			<Button variant="link" iconName="arrow-up-right" text='Medium Button Link' />
+		</div>
+		<div class="flex gap-2 p-2">
+			<Button disabled iconName="arrow-up-right" text='Medium Button Primary Disabled' />
+			<Button disabled variant="secondary" iconName="arrow-up-right" text='Medium Button Secondary Disabled' />
+			<Button disabled variant="link" iconName="arrow-up-right" text='Medium Button Link Disabled' />
+		</div>
+		<div class="flex gap-2 p-2">
+			<Button size="lg" iconName="arrow-up-right" text='Large Button Primary' />
+			<Button size="lg" variant="secondary" iconName="arrow-up-right" text='Large Button Secondary' />
+			<Button size="lg" variant="link" iconName="arrow-up-right" text='Large Button Link' />
+		</div>
+		<div class="flex gap-2 p-2">
+			<Button size="lg" disabled iconName="arrow-up-right" text='Large Button Primary Disabled' />
+			<Button size="lg" disabled variant="secondary" iconName="arrow-up-right" text='Large Button Secondary Disabled' />
+			<Button size="lg" disabled variant="link" iconName="arrow-up-right" text='Large Button Link Disabled' />
+		</div>
+		<div class="flex gap-2 p-2">
+			<Button size="sm" dropdown iconName="chevron-down" text='Dropdown Small Button Primary' />
+			<Button size="sm" variant="secondary" dropdown iconName="chevron-down" text='Dropdown Small Button Secondary' />
+		</div>
+		<div class="flex gap-2 p-2">
+			<Button size="sm" disabled dropdown iconName="chevron-down" text='Dropdown Small Button Primary Disabled' />
+			<Button size="sm" disabled variant="secondary" dropdown iconName="chevron-down" text='Dropdown Small Button Secondary Disabled' />
+		</div>
+		<div class="flex gap-2 p-2">
+			<Button dropdown iconName="chevron-down" text='Dropdown Small Button Primary' />
+			<Button variant="secondary" dropdown iconName="chevron-down" text='Dropdown Small Button Secondary' />
+		</div>
+		<div class="flex gap-2 p-2">
+			<Button disabled dropdown iconName="chevron-down" text='Dropdown Small Button Primary Disabled' />
+			<Button disabled variant="secondary" dropdown iconName="chevron-down" text='Dropdown Small Button Secondary Disabled' />
+		</div>
+		<div class="flex gap-2 p-2">
+			<Button size="lg" dropdown iconName="chevron-down" text='Dropdown Small Button Primary' />
+			<Button size="lg" variant="secondary" dropdown iconName="chevron-down" text='Dropdown Small Button Secondary' />
+		</div>
+		<div class="flex gap-2 p-2">
+			<Button size="lg" disabled dropdown iconName="chevron-down" text='Dropdown Small Button Primary Disabled' />
+			<Button size="lg" disabled variant="secondary" dropdown iconName="chevron-down" text='Dropdown Small Button Secondary Disabled' />
+		</div>
+		<div class="flex flex-col p-2">
+			<Card headline="Headline Default" subHeadline="Test Subheadline" linkText="Link" linkUrl="#aba" />
+			<Card variant="link" headline="Headline Link" subHeadline="Test Subheadline" linkText="Link" linkUrl="#" />
+			<Card variant="download" headline="Headline Download" subHeadline="Test Subheadline" linkText="Link" linkUrl="#" />
+			<Card variant="blog" category="Category" date="2024-08-24" headline="Headline Blog" subHeadline="Test Blog Description" linkText="Read more" linkUrl="#" />
+			<Card variant="youtube" headline="Headline YouTube" subHeadline="a month ago" linkUrl="https://www.youtube.com/embed/pUbSQySgGUA?si=OGVkRgF4Y6aC2ik9" />
+		</div>
 	</div>
 </Layout>

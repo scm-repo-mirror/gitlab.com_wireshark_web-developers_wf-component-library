@@ -1,0 +1,116 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Header from './Header.astro'
+import Paragraph from './Paragraph.astro'
+import Element from './Element.astro'
+import Link from './Link.astro'
+import Icon from './Icon.astro'
+
+interface Props extends HTMLAttributes<'div'> {
+  variant?: 'default' | 'download' | 'link' | 'blog' | 'youtube' | undefined
+  headline: string | undefined
+  subHeadline?: string | undefined
+  linkText?: string | undefined
+  linkUrl?: string | undefined
+  date?: string | undefined
+  category?: string | undefined
+}
+
+const { variant = "default", headline, subHeadline, linkText, linkUrl, date, category, ...rest } = Astro.props
+---
+
+<Element
+  class:list={["card", { "bg-action cursor-pointer": variant === "link" }]}
+  as="div"
+  variant={variant}
+  {...rest}
+>
+  <div class={`flex flex-col justify-between`}>
+    {variant === "default" && (
+      <>
+        <div>
+          <Header as="h2">{headline}</Header>
+          {subHeadline && <Paragraph>{subHeadline}</Paragraph>}
+        </div>
+        {linkText && <Link size="sm" iconName="arrow-right" href={linkUrl} class="">{linkText}</Link>}
+      </>
+    )}
+    {variant === "link" && (
+      <Link class="h-full" href={linkUrl}>
+        <div class="h-full flex flex-col justify-between">
+          <Header as="h4">{headline}</Header>
+          {subHeadline && <Paragraph>{subHeadline}</Paragraph>}
+        </div>
+      </Link>
+    )}
+    {variant === "download" && (
+      <div class="h-full flex flex-col justify-between text-text-headline">
+        <div class="flex flex-row items-baseline">
+          <Icon name="download" color="currentColor" />
+          <div class="pl-4">
+            <Header as="h4">{headline}</Header>
+            {subHeadline && <Paragraph>{subHeadline}</Paragraph>}
+          </div>
+        </div>
+        <Link size="sm" iconName="arrow-right" href={linkUrl} class="">{linkText}</Link>
+      </div>
+    )}
+    {variant === "blog" && (
+      <div class="blog-card min-h-[343px] h-full flex flex-col justify-between text-text-headline">
+        <div class="flex flex-col gap-y-2">
+          <Paragraph class="category" size="sm">{category}</Paragraph>
+          <Paragraph>{date}</Paragraph>
+          <Header as="h4">{headline}</Header>
+        </div>
+        <div>
+          {subHeadline && <Paragraph>{subHeadline}</Paragraph>}
+          <Link size="sm" iconName="arrow-right" href={linkUrl} class="">{linkText}</Link>
+        </div>
+      </div>
+    )}
+    {variant === "youtube" && (
+    <div class="flex flex-col gap-y-3">
+      <iframe class="aspect-video mb-2" src={linkUrl} title="YouTube Video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
+      <Header class="" as="h6">{headline}</Header>
+      {subHeadline && <Paragraph size="sm">{subHeadline}</Paragraph>}
+    </div>
+  )}
+  </div>
+  <slot />
+</Element>
+
+<style>
+  @reference "../styles/global.css";
+
+  .card {
+    @apply sm:p-6 p-4 border border-border-card min-h-[188px] w-full flex;
+  }
+
+  .variant-link {
+    @apply hover:bg-action-hover
+  }
+
+  .variant-youtube {
+    @apply border-0 w-fit;
+  }
+
+  .variant-youtube p, .variant-youtube .heading {
+    @apply text-text;
+  }
+
+  .link {
+    @apply p-0;
+  }
+
+  .paragraph {
+    @apply text-text-headline;
+  }
+
+  .variant-link .paragraph, .variant-link .heading {
+    @apply text-text-inverted;
+  }
+
+  .blog-card .category {
+    @apply text-action;
+  }
+</style>

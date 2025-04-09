@@ -1,3 +1,100 @@
 ---
-import Element from './Element.astro'
+import type { HTMLAttributes } from "astro/types";
+import Element from "./Element.astro";
+import Icon from "./Icon.astro";
+
+interface Props extends HTMLAttributes<"button"> {
+  variant?: "primary" | "secondary" | "link" | "dropdown" | undefined;
+  disabled?: boolean | undefined;
+  dropdown?: boolean | undefined;
+  size?: "sm" | "md" | "lg" | undefined;
+  text?: string | undefined;
+  iconName?: string | undefined;
+  href?: string | undefined;
+}
+
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  text,
+  dropdown,
+  iconName,
+  disabled,
+  ...rest
+} = Astro.props;
 ---
+
+<Element
+  class:list={["button", [{ disabled: disabled }]]}
+  as="button"
+  current={`/${Astro.params.page}/` === href}
+  {variant}
+  {size}
+  {disabled}
+  {href}
+  {...rest}
+>
+  <Fragment set:html={text} />
+  <slot />
+  {dropdown && <span class="separator" />}
+  <Icon size="xs" color="currentColor" name={iconName} />
+</Element>
+
+<style>
+  @reference "../styles/global.css";
+
+  button {
+    @apply flex gap-3 font-magistral rounded-full px-5 py-1.5 items-center cursor-pointer;
+  }
+  
+  .separator {
+    @apply border-r h-full; 
+  }
+  .variant-primary {
+    @apply bg-action hover:bg-action-hover text-text-inverted;
+  }
+
+  .variant-primary .separator {
+    @apply border-text-inverted;
+  }
+
+  .variant-secondary {
+    @apply border border-action hover:border-action-hover focus:border-action-hover text-action hover:text-action-hover;
+  }
+
+  .variant-link {
+    @apply font-ubuntu-sans text-action hover:text-action-hover;
+  }
+  .size-sm {
+    @apply text-sm;
+  }
+
+  .size-md {
+    @apply text-base py-2;
+  }
+
+  .size-lg {
+    @apply text-xl py-3;
+  }
+
+  .disabled {
+    @apply cursor-default text-action-disabled-text
+  }
+
+  .disabled.variant-primary {
+    @apply bg-action-disabled 
+  }
+
+  .disabled.variant-primary .separator {
+    @apply border-action-disabled-text;
+  }
+
+  .disabled.variant-secondary .separator {
+    @apply border-action-disabled;
+  }
+
+  .disabled.variant-secondary, .disabled.variant-link {
+    @apply border-action-disabled hover:text-action-disabled-text;
+  }
+</style>

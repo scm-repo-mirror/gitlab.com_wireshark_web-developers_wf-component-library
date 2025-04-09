@@ -3,18 +3,18 @@ import Element from './Element.astro'
 import type { HTMLAttributes } from 'astro/types'
 
 interface Props extends HTMLAttributes<'svg'> {
-  size?: 'sm' | 'md' | 'lg' | 'xl' | 'huge' | undefined
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'huge' | undefined
   color?: string | undefined
   name: string | undefined
 }
 
 const { size = 'md', color = "var(--color-action)", name, ...rest } = Astro.props
 
-const icons = await Astro.glob("/src/assets/icons/*").then(files => {
-  return files.map(file => file.default);
-});
+const icons = Object.values(await import.meta.glob('/src/assets/icons/*', { eager: true })).map(
+  (file: unknown) => (file as { default: any }).default
+);
 
-const FoundIcon = icons.find(icon => icon.src.includes(name));
+const FoundIcon = icons.find((icon: { src: (string | undefined)[] }) => icon.src.includes(name));
 ---
 
 <Element
@@ -32,6 +32,9 @@ const FoundIcon = icons.find(icon => icon.src.includes(name));
 
 <style>
   @reference "../styles/global.css";
+  .size-xs {
+    @apply w-2;
+  }
   .size-sm {
     @apply w-3;
   }
