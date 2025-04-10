@@ -1,0 +1,106 @@
+---
+import Icon from './Icon.astro';
+import Header from './Header.astro';
+import type { HeaderOptions } from '../types/types';
+
+export interface Props {
+  /**
+   * Additional classes to apply to the item
+   */
+  class?: string;
+  /**
+   * Title text displayed in the accordion header
+   */
+  title: string;
+  /**
+   * Optional name attribute for the details element
+   */
+  name?: string;
+  /**
+   * HTML tag to use for the title (h2-h6)
+   * @default 'h3'
+   */
+  tagName?: string;
+  /**
+   * Whether the accordion item is initially open
+   * @default false
+   */
+  open?: boolean;
+  /**
+   * HTML attributes to spread on the accordion item
+   */
+  [key: string]: string | number | boolean | undefined;
+}
+
+const {
+  class: className,
+  title,
+  name,
+  tagName = "h5",
+  open = false,
+  ...rest
+} = Astro.props;
+
+const Tag = tagName;
+---
+
+<li class:list={["item", className]} {...rest}>
+  <details class="wrapper p-4 border-t border-t-border" name={name} {...open ? { open } : {}}>
+    <summary class="title">
+      <Header class="py-4 flex items-center justify-between w-full" as={tagName as HeaderOptions}>
+        {title}
+        <Icon color="var(--color-text)" name="chevron-down" class="icon-chevron" />
+      </Header>
+    </summary>
+    <div class="pb-4 content text-text">
+      <slot />
+    </div>
+  </details>
+</li>
+
+<style>
+  @reference "../styles/global.css";
+
+  :where(.wrapper) {
+    --transition-duration: 0.3s;
+    --transition-easing: cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  .wrapper::details-content {
+    opacity: 0;
+    transition:
+      content-visibility var(--transition-duration) allow-discrete,
+      opacity var(--transition-duration) var(--transition-easing),
+      block-size var(--transition-duration) var(--transition-easing);
+    overflow-y: clip;
+  }
+
+  .wrapper[open]::details-content {
+    opacity: 1;
+    block-size: auto;
+  }
+
+  .title {
+    display: flex;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .title:hover,
+  .title:focus-visible {
+    color: var(--color-text-headline);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+
+  .icon-chevron {
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--transition-duration) var(--transition-easing);
+    }
+  }
+
+  :where(.wrapper[open]) .icon-chevron {
+    transform: scaleY(-1);
+  }
+</style>

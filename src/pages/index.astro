@@ -8,6 +8,8 @@ import TabContainer from '../components/TabContainer.astro';
 import Icon from '../components/Icon.astro';
 import Button from '../components/Button.astro';
 import Card from '../components/Card.astro';
+import AccordionItem from '../components/AccordionItem.astro';
+import Accordion from '../components/Accordion.astro';
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
@@ -114,6 +116,12 @@ import Card from '../components/Card.astro';
 			<Card variant="download" headline="Headline Download" subHeadline="Test Subheadline" linkText="Link" linkUrl="#" />
 			<Card variant="blog" category="Category" date="2024-08-24" headline="Headline Blog" subHeadline="Test Blog Description" linkText="Read more" linkUrl="#" />
 			<Card variant="youtube" headline="Headline YouTube" subHeadline="a month ago" linkUrl="https://www.youtube.com/embed/pUbSQySgGUA?si=OGVkRgF4Y6aC2ik9" />
+		</div>
+		<div class="flex gap-2 p-2">
+			<Accordion>
+				<AccordionItem title="Accordion Item 1">Accordion Content 1</AccordionItem>
+				<AccordionItem title="Accordion Item 2">Accordion Content 2</AccordionItem>
+			</Accordion>
 		</div>
 	</div>
 </Layout>
