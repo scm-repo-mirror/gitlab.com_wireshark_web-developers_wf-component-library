@@ -1,0 +1,95 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+interface Props extends HTMLAttributes<'div'> {
+  code: string;
+  lang?: string;
+  showLang?: boolean;
+  showCopyButton?: boolean;
+}
+
+const {
+  code,
+  lang,
+  showLang = true,
+  showCopyButton = true,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const baseClasses = "p-4 w-full relative bg-background-inverted text-gray-100 rounded-2xl my-4 overflow-hidden";
+
+// Combine base classes with any passed-in classes
+const wrapperClasses = [baseClasses, className].filter(Boolean).join(' ');
+
+const langTagClass = "rounded-sm pointer-events-none font-magistral text-text-brighter";
+const copyButtonClass = "flex gap-3 rounded underline transition-colors cursor-pointer copy-button text-action-inverted hover:text-text-inverted"; // Added 'copy-button' class for JS
+const preClass = "overflow-x-auto";
+---
+
+<div class:list={[wrapperClasses]} {...rest} data-code-block-wrapper>
+  <div class="flex justify-between mb-5">
+    {showLang && lang && <span class={langTagClass}>{lang}</span>}
+    {showCopyButton && (
+      <button type="button" class={copyButtonClass} title="Copy code">
+        Copy <Icon name="copy" color="currentColor" />
+      </button>
+    )}
+  </div>
+  <pre class={preClass}><code class:list={[`language-${lang}`]}>{code}</code></pre>
+</div>
+
+<script>
+  document.querySelectorAll('[data-code-block-wrapper] .copy-button').forEach(button => {
+    button.addEventListener('click', async () => {
+      const wrapper = button.closest('[data-code-block-wrapper]');
+      if (!wrapper) return;
+
+      const codeElement = wrapper.querySelector('code');
+      if (!codeElement) return;
+
+      const codeToCopy = codeElement.innerText; // Get text content
+      const originalText = "Copy";
+
+      try {
+        await navigator.clipboard.writeText(codeToCopy);
+        // Visual feedback
+        button.textContent = 'Copied!';
+        button.classList.add('text-green-400', 'hover:text-green-400'); // Tailwind classes for success
+
+        // Revert after a delay
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.classList.remove('text-green-400', 'hover:text-green-400');
+        }, 5000); // 
+
+      } catch (err) {
+        console.error('Failed to copy code: ', err);
+        button.textContent = 'Error';
+         setTimeout(() => {
+          button.textContent = originalText;
+        }, 2000);
+      }
+    });
+  });
+</script>
+
+<style>
+  /* Optional: Style scrollbars for webkit browsers if desired */
+  [data-code-block-wrapper] pre::-webkit-scrollbar {
+    height: 8px; /* Height of horizontal scrollbar */
+  }
+  [data-code-block-wrapper] pre::-webkit-scrollbar-track {
+    background: transparent; /* Make track invisible */
+  }
+  [data-code-block-wrapper] pre::-webkit-scrollbar-thumb {
+    background-color: rgba(107, 114, 128, 0.5); /* gray-500 with opacity */
+    border-radius: 4px;
+    border: 2px solid transparent; /* Creates padding around thumb */
+    background-clip: padding-box;
+  }
+  [data-code-block-wrapper] pre::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(107, 114, 128, 0.8); /* darker on hover */
+  }
+</style>

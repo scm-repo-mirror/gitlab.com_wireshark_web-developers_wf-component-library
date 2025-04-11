@@ -2,17 +2,8 @@
 import { type Props as AccordionItem } from "./AccordionItem.astro";
 
 interface Props {
-  /**
-   * Additional classes to apply to the accordion container
-   */
   class?: string
-  /**
-   * Accordion items to render
-   */
   children: AccordionItem | AccordionItem[]
-  /**
-   * HTML attributes to spread on the accordion
-   */
   [key: string]: string | number | boolean | undefined | AccordionItem | AccordionItem[]
 }
 

@@ -4,31 +4,11 @@ import Header from './Header.astro';
 import type { HeaderOptions } from '../types/types';
 
 export interface Props {
-  /**
-   * Additional classes to apply to the item
-   */
   class?: string;
-  /**
-   * Title text displayed in the accordion header
-   */
   title: string;
-  /**
-   * Optional name attribute for the details element
-   */
   name?: string;
-  /**
-   * HTML tag to use for the title (h2-h6)
-   * @default 'h3'
-   */
   tagName?: string;
-  /**
-   * Whether the accordion item is initially open
-   * @default false
-   */
   open?: boolean;
-  /**
-   * HTML attributes to spread on the accordion item
-   */
   [key: string]: string | number | boolean | undefined;
 }
 

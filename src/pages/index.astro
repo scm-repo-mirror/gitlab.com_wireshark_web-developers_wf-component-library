@@ -10,6 +10,7 @@ import Button from '../components/Button.astro';
 import Card from '../components/Card.astro';
 import AccordionItem from '../components/AccordionItem.astro';
 import Accordion from '../components/Accordion.astro';
+import CodeBlock from '../components/CodeBlock.astro';
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
@@ -122,6 +123,9 @@ import Accordion from '../components/Accordion.astro';
 				<AccordionItem title="Accordion Item 1">Accordion Content 1</AccordionItem>
 				<AccordionItem title="Accordion Item 2">Accordion Content 2</AccordionItem>
 			</Accordion>
+		</div>
+		<div class="flex gap-2 p-2">
+			<CodeBlock code="git clone https://gitlab.com/wireshark/wireshark.git" lang="bash" />
 		</div>
 	</div>
 </Layout>
