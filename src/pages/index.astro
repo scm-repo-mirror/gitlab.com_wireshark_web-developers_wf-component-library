@@ -11,6 +11,9 @@ import Card from '../components/Card.astro';
 import AccordionItem from '../components/AccordionItem.astro';
 import Accordion from '../components/Accordion.astro';
 import CodeBlock from '../components/CodeBlock.astro';
+import List from '../components/List.astro';
+import ListItem from '../components/ListItem.astro';
+import Input from '../components/Input.astro';
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
@@ -111,21 +114,34 @@ import CodeBlock from '../components/CodeBlock.astro';
 			<Button size="lg" disabled dropdown iconName="chevron-down" text='Dropdown Small Button Primary Disabled' />
 			<Button size="lg" disabled variant="secondary" dropdown iconName="chevron-down" text='Dropdown Small Button Secondary Disabled' />
 		</div>
-		<div class="flex flex-col p-2">
-			<Card headline="Headline Default" subHeadline="Test Subheadline" linkText="Link" linkUrl="#aba" />
-			<Card variant="link" headline="Headline Link" subHeadline="Test Subheadline" linkText="Link" linkUrl="#" />
-			<Card variant="download" headline="Headline Download" subHeadline="Test Subheadline" linkText="Link" linkUrl="#" />
-			<Card variant="blog" category="Category" date="2024-08-24" headline="Headline Blog" subHeadline="Test Blog Description" linkText="Read more" linkUrl="#" />
-			<Card variant="youtube" headline="Headline YouTube" subHeadline="a month ago" linkUrl="https://www.youtube.com/embed/pUbSQySgGUA?si=OGVkRgF4Y6aC2ik9" />
-		</div>
-		<div class="flex gap-2 p-2">
-			<Accordion>
-				<AccordionItem title="Accordion Item 1">Accordion Content 1</AccordionItem>
-				<AccordionItem title="Accordion Item 2">Accordion Content 2</AccordionItem>
-			</Accordion>
-		</div>
-		<div class="flex gap-2 p-2">
-			<CodeBlock code="git clone https://gitlab.com/wireshark/wireshark.git" lang="bash" />
-		</div>
+	</div>
+	<div class="flex flex-col p-4 gap-4">
+		<Card headline="Headline Default" subHeadline="Test Subheadline" linkText="Link" linkUrl="#aba" />
+		<Card variant="link" headline="Headline Link" subHeadline="Test Subheadline" linkText="Link" linkUrl="#" />
+		<Card variant="download" headline="Headline Download" subHeadline="Test Subheadline" linkText="Link" linkUrl="#" />
+		<Card variant="blog" category="Category" date="2024-08-24" headline="Headline Blog" subHeadline="Test Blog Description" linkText="Read more" linkUrl="#" />
+		<Card variant="youtube" headline="Headline YouTube" subHeadline="a month ago" linkUrl="https://www.youtube.com/embed/pUbSQySgGUA?si=OGVkRgF4Y6aC2ik9" />
+	</div>
+	<div class="p-4 gap-4">
+		<Accordion>
+			<AccordionItem title="Accordion Item 1">Accordion Content 1</AccordionItem>
+			<AccordionItem title="Accordion Item 2">Accordion Content 2</AccordionItem>
+		</Accordion>
+	</div>
+	<div class="p-4 gap-4">
+		<CodeBlock code="git clone https://gitlab.com/wireshark/wireshark.git" lang="bash" />
+	</div>
+	<div class="p-4 gap-4">
+		<List>
+			<ListItem title="List Item 1">List item 1 content</ListItem>
+			<ListItem title="List Item 2">List item 2 content</ListItem>
+		</List>
+		<List variant="books">
+			<ListItem publisher="Publisher" ISBN="ISBN" author="Author" year="Year" title="Book Item 1"></ListItem>
+			<ListItem publisher="Publisher2" ISBN="ISBN2" author="Author2" year="Year2" title="Book Item 2"></ListItem>
+		</List>
+	</div>
+	<div class="p-4 gap-4">
+		<Input label="Input Label" placeholder="Input Placeholder" />
 	</div>
 </Layout>

@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { ListVariantOptions } from "../types/types";
+import Element from "./Element.astro";
+
+interface Props extends HTMLAttributes<'ul'> {
+  variant?: ListVariantOptions
+}
+
+const { variant = "default", ...rest } = Astro.props
+---
+<!-- The last class needs to be the variant for the ListtItem component -->
+<Element
+  class:list={["list", { "list-none": variant === "default" }]}
+  as="ul"
+  variant={variant}
+  {...rest}
+>
+  <slot />
+</Element>

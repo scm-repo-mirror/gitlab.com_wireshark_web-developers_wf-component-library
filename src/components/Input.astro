@@ -1,0 +1,57 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Element from './Element.astro'
+import Icon from './Icon.astro'
+import Label from './Label.astro'
+
+interface Props extends HTMLAttributes<'input'> {
+  label?: string | undefined
+  iconName?: string | undefined
+}
+
+const {
+  label,
+  placeholder,
+  name = label || placeholder,
+  id = name,
+  type = 'text',
+  value,
+  iconName,
+  ...rest
+} = Astro.props
+---
+
+<Label
+  class:list={["label-input flex flex-col gap-3"]}
+  for={id}
+>
+  <Fragment set:html={label} />
+  <Element
+    class:list={["input-input border rounded-lg border-border px-4 py-3 text-text placeholder:text-action-disabled"]}
+    {...rest}
+    as="input"
+    show={name}
+    id={name}
+    {name}
+    {placeholder}
+    {type}
+    {value}
+  />
+  {iconName && <Icon name={iconName} />}
+</Label>
+
+<style>
+  @reference "../styles/global.css";
+
+  .input-input {
+    @apply flex w-full
+  }
+
+  .input {
+    @apply relative flex flex-col gap-1.5;
+  }
+
+  .label-input {
+    @apply text-text-brighter;
+  }
+</style>

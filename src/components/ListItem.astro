@@ -1,0 +1,79 @@
+---
+import Header from './Header.astro';
+import type { ListVariantOptions } from '../types/types';
+
+export interface Props {
+  class?: string;
+  title?: string;
+  author?: string;
+  year?: string;
+  publisher?: string;
+  ISBN?: string;
+  date?: string;
+  publication?: string;
+  variant?: ListVariantOptions;
+  imgSrc?: string;
+  [key: string]: string | number | boolean | undefined;
+}
+
+const {
+  class: className,
+  title,
+  author,
+  year,
+  publisher,
+  ISBN,
+  date,
+  publication,
+  variant,
+  imgSrc,
+  ...rest
+} = Astro.props;
+---
+
+<script define:vars={{ imgSrc, title, author, year, publisher, ISBN, date, publication }}>
+  // let variant = "";
+
+  document.querySelectorAll(".listItem").forEach((el) => {
+    // Getting the last class which is the variant
+    const parentElement = el.parentElement;
+    const variant = parentElement ? Array.from(parentElement.classList).slice(parentElement.classList.length-1) : [];
+    if (variant.length > 0) el.classList.add(variant[0]);
+
+    const variantType = variant[0].split("-")
+
+    if (variantType.includes("default")) {
+      document.querySelectorAll(".dashed-border-container").forEach((el) => {
+        el.classList.add("dashed-border");
+      });
+    } else if (variantType.includes("books")) {
+      console.log('hi')
+      // document.querySelector(".content")?.innerHTML = `
+      //   <div class="flex flex-col gap-y-2">
+      //     <img src="${imgSrc}" alt="${title}" class="w-full h-auto" />
+      //     <div class="flex flex-col gap-y-1">
+      //       <p class="text-text-headline">${title}</p>
+      //       <p class="text-text">${author}</p>
+      //       <p class="text-text">${year}</p>
+      //       <p class="text-text">${publisher}</p>
+      //       <p class="text-text">${ISBN}</p>
+      //     </div>
+      //   </div>`;
+    }
+  });
+</script>
+
+<li class:list={["listItem flex flex-col gap-y-4", className]} {...rest}>
+    <Header class="flex items-center justify-between w-full" as="h4">
+      {title}
+    </Header>
+    <div class="dashed-border-container " />
+    <div class="content text-text">
+      <slot />
+    </div>
+</li>
+
+<style>
+  @reference "../styles/global.css";
+
+</style>

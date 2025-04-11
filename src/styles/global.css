@@ -24,6 +24,15 @@
     --color-background: var(--theme-color-background);
     --color-background-inverted: var(--theme-color-background-inverted);
     --color-background-cards: var(--theme-color-background-cards);
+
+    /* Default values (can be overridden per element) */
+    --dash-length: 8px;
+    --gap-length: 8px;
+    --border-thickness: 0.5px;
+    --border-color: var(--color-border-card); /* Default color */
+
+    /* Calculated value for convenience */
+    --pattern-length: calc(var(--dash-length) + var(--gap-length));
 }
 
 @layer base {
@@ -76,5 +85,25 @@
         font-family: var(--font-ubuntu-sans);
         font-size: var(--text-base); /* 1rem / 16px */
         line-height: 125%;
+    }
+
+    .dashed-border {
+        /* 1. Padding: This creates the space where the background "border" will show */
+        padding: var(--border-thickness);
+    
+        /* 2. Background Layers */
+        background-image:
+            /* Bottom border */
+            repeating-linear-gradient(
+                to right,
+                var(--border-color) 0,
+                var(--border-color) var(--dash-length),
+                transparent var(--dash-length),
+                transparent var(--pattern-length)
+            );
+    
+        /* 3. Background Size: Define the size of each gradient layer */
+        /* Order matches background-image */
+        background-size: var(--pattern-length) var(--border-thickness); /* Bottom: pattern width, border height */
     }
 }
