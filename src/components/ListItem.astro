@@ -1,6 +1,9 @@
 ---
 import Header from './Header.astro';
 import type { ListVariantOptions } from '../types/types';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Paragraph from './Paragraph.astro';
 
 export interface Props {
   class?: string;
@@ -29,10 +32,12 @@ const {
   imgSrc,
   ...rest
 } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/img/books/*.{jpeg,jpg,png,gif}');
+if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif}"`);
 ---
 
 <script define:vars={{ imgSrc, title, author, year, publisher, ISBN, date, publication }}>
-  // let variant = "";
 
   document.querySelectorAll(".listItem").forEach((el) => {
     // Getting the last class which is the variant
@@ -42,38 +47,83 @@ const {
 
     const variantType = variant[0].split("-")
 
+    console.log(variantType, variantType.includes("default" || "numbered"))
+
     if (variantType.includes("default")) {
-      document.querySelectorAll(".dashed-border-container").forEach((el) => {
-        el.classList.add("dashed-border");
+      Array.from(el.children).forEach((el) => {
+        if(el.classList.contains("border-container")) {
+          el.classList.add("dashed-border");
+        }
       });
-    } else if (variantType.includes("books")) {
-      console.log('hi')
-      // document.querySelector(".content")?.innerHTML = `
-      //   <div class="flex flex-col gap-y-2">
-      //     <img src="${imgSrc}" alt="${title}" class="w-full h-auto" />
-      //     <div class="flex flex-col gap-y-1">
-      //       <p class="text-text-headline">${title}</p>
-      //       <p class="text-text">${author}</p>
-      //       <p class="text-text">${year}</p>
-      //       <p class="text-text">${publisher}</p>
-      //       <p class="text-text">${ISBN}</p>
-      //     </div>
-      //   </div>`;
+    } else if (variantType.includes("numbered")) {
+      Array.from(el.children).forEach((el) => {
+        if(el.classList.contains("border-container")) {
+          el.classList.add("normal-border");
+        }
+      });
     }
   });
 </script>
 
 <li class:list={["listItem flex flex-col gap-y-4", className]} {...rest}>
+  {author && year && (
+    <div class="flex flex-col sm:flex-row gap-6">
+      <div>
+        {imgSrc && <Image src={images[imgSrc]()} alt={title + "book by" + author} />}
+      </div>
+      <div class="justify-between flex flex-col">
+        <div>
+          <Paragraph class="flex items-center justify-between w-full">
+            {author}, {year}
+          </Paragraph>
+          <Header as="h4">{title}</Header>
+        </div>
+        <div>
+          <Paragraph>{publisher}</Paragraph>
+          <Paragraph>{ISBN}</Paragraph>
+        </div>
+      </div>
+    </div>
+  )}
+  {author && date && (
+    <div class="publication-container py-1.5 px-8 border-b border-b-border flex flex-col gap-1">
+      <Header as="h4">{title}</Header>
+      <div class="flex items-center">
+        <Paragraph class="font-semibold">{author}</Paragraph>
+        <span> </span>
+        <Paragraph>{date}</Paragraph>
+        <span> </span> 
+        <Paragraph>{publication}</Paragraph>
+      </div>
+    </div>
+  )}
+  {!author && !year && (
     <Header class="flex items-center justify-between w-full" as="h4">
       {title}
     </Header>
-    <div class="dashed-border-container " />
+    <div class="border-container" />
     <div class="content text-text">
       <slot />
     </div>
+  )}
 </li>
 
 <style>
   @reference "../styles/global.css";
 
+  .heading {
+    @apply text-text;
+  }
+
+  span {
+    @apply mx-3 w-8 sm:w-12 inline-block border-t border-t-border;
+  }
+
+  .publication-container div p {
+    @apply text-text-brighter
+  }
+
+  .normal-border {
+    @apply border-b border-b-border;
+  }
 </style>

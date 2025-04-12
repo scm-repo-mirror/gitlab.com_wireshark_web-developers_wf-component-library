@@ -11,7 +11,7 @@ const { variant = "default", ...rest } = Astro.props
 ---
 <!-- The last class needs to be the variant for the ListtItem component -->
 <Element
-  class:list={["list", { "list-none": variant === "default" }]}
+  class:list={["list gap-6", { "list-none": variant === "default" }, { "border-t border-t-border": variant === "publication"}]}
   as="ul"
   variant={variant}
   {...rest}

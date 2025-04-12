@@ -135,13 +135,22 @@ import CarouselPagination from '../components/CarouselPagination.astro';
 		<CodeBlock code="git clone https://gitlab.com/wireshark/wireshark.git" lang="bash" />
 	</div>
 	<div class="p-4 gap-4">
-		<List>
+		<List class="my-16">
 			<ListItem title="List Item 1">List item 1 content</ListItem>
 			<ListItem title="List Item 2">List item 2 content</ListItem>
 		</List>
-		<List variant="books">
-			<ListItem publisher="Publisher" ISBN="ISBN" author="Author" year="Year" title="Book Item 1"></ListItem>
-			<ListItem publisher="Publisher2" ISBN="ISBN2" author="Author2" year="Year2" title="Book Item 2"></ListItem>
+		<List class="flex sm:flex-row flex-col my-16" variant="books">
+			<ListItem imgSrc="/src/assets/img/books/placeholder.png" publisher="Publisher" ISBN="ISBN" author="Author" year="Year" title="Book Item 1"></ListItem>
+			<ListItem imgSrc="/src/assets/img/books/placeholder.png" publisher="Publisher2" ISBN="ISBN2" author="Author2" year="Year2" title="Book Item 2"></ListItem>
+		</List>
+		<List class="my-16" variant="publication">
+			<ListItem publication="Publication" author="Author" date="10-10-2024" title="Book Item 1"></ListItem>
+			<ListItem publication="Publication2" author="Author2" date="1-11-1999" title="Book Item 2"></ListItem>
+		</List>
+		<List class="my-16" variant="numbered">
+			<ListItem title="Book Item 1">Numbered List Item 1</ListItem>
+			<ListItem title="Book Item 2">Numbered List Item 2</ListItem>
+			<ListItem title="Book Item 3">Numbered List Item 3</ListItem>
 		</List>
 	</div>
 	<div class="p-4 flex flex-col gap-4">
