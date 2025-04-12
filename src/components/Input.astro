@@ -25,12 +25,12 @@ const {
 ---
 
 <Label
-  class:list={["label-input flex flex-col gap-3"]}
+  class:list={["relative label-input flex flex-col gap-3 w-full"]}
   for={id}
 >
   <Fragment set:html={label} />
   <Element
-    class:list={["input-input border rounded-lg border-border px-4 py-3 text-text placeholder:text-action-disabled-text disabled:bg-action-disabled disabled:border-action-disabled-text disabled:text-action-disabled-text", { "border-error": errorMessage }]}
+    class:list={["input-input border border-border px-4 py-3 text-text placeholder:text-action-disabled-text disabled:bg-action-disabled disabled:border-action-disabled-text disabled:text-action-disabled-text", { "border-error": errorMessage }, { "rounded-lg": type !== "search" }, { "rounded-full": type === "search" }]}
     {...rest}
     as="input"
     show={name}
@@ -40,7 +40,7 @@ const {
     {type}
     {value}
   />
-  {iconName && <Icon name={iconName} />}
+  {iconName && <Icon color="currentColor" name={iconName} />}
   {errorMessage && <Paragraph size="sm" text={errorMessage} />}
 </Label>
 
@@ -57,5 +57,9 @@ const {
 
   p {
     @apply text-error font-semibold;
+  }
+
+  svg {
+    @apply absolute left-4 top-1/2 -translate-y-1/2 text-text;
   }
 </style>

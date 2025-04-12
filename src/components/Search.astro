@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Input from "./Input.astro";
+
+interface Props extends HTMLAttributes<'input'> {
+  label?: string
+  iconName?: string
+  errorMessage?: string
+}
+
+const {
+  label,
+  placeholder,
+  name = label || placeholder,
+  id = name,
+  type = 'search',
+  value,
+  iconName,
+  errorMessage,
+  ...rest
+} = Astro.props
+---
+
+<Input 
+  class="pl-[3rem]"
+  iconName="search"
+  label={label}
+  placeholder={placeholder}
+  {name}
+  {id}
+  {type}
+  {value}
+  errorMessage={errorMessage} 
+  {...rest}
+/>

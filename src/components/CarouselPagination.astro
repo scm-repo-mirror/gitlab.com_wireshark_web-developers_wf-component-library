@@ -1,0 +1,49 @@
+---
+// src/components/CarouselPagination.astro
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'nav'> {
+  totalItems: number;        // Total number of slides/items in the carousel
+  currentItemIndex: number; // 0-based index of the currently active slide
+  ariaLabel?: string;       // Accessibility label for the navigation
+}
+
+const {
+  totalItems,
+  currentItemIndex,
+  ariaLabel = "Carousel navigation", // Default ARIA label
+  class: userClass,          // Capture user-provided classes
+  ...rest                   // Capture other attributes like id
+} = Astro.props;
+
+// --- Basic validation ---
+if (totalItems <= 0) {
+  return null;
+}
+
+// --- Tailwind Classes ---
+const navBaseClass = "flex cursor-pointer justify-center items-center space-x-2 py-4"; // Centered, spaced dots
+const buttonBaseClass = "bg-action focus:ring-action block w-2.5 h-2.5 rounded-full transition-colors duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2"; // Base dot style
+const activeButtonClass = "ring-action ring-2 ring-offset-2"; // Active dot style
+
+const navClasses = [navBaseClass, userClass].filter(Boolean).join(' ');
+---
+
+<nav class:list={navClasses} aria-label={ariaLabel} {...rest}>
+  <!-- Create an array from 0 to totalItems - 1 -->
+  {Array.from({ length: totalItems }).map((_, index) => (
+    <button
+      type="button"
+      class:list={[
+        buttonBaseClass,
+        index === currentItemIndex && activeButtonClass,
+      ]}
+      aria-current={index === currentItemIndex ? 'true' : 'false'}
+      aria-label={`Go to slide ${index + 1}`}
+      data-slide-index={index}
+      title={`Go to slide ${index + 1}`}
+    >
+      <span class="sr-only">Go to slide {index + 1}</span>
+    </button>
+  ))}
+</nav>
