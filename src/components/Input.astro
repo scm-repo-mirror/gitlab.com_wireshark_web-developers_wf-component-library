@@ -3,10 +3,12 @@ import type { HTMLAttributes } from 'astro/types'
 import Element from './Element.astro'
 import Icon from './Icon.astro'
 import Label from './Label.astro'
+import Paragraph from './Paragraph.astro'
 
 interface Props extends HTMLAttributes<'input'> {
-  label?: string | undefined
-  iconName?: string | undefined
+  label?: string
+  iconName?: string
+  errorMessage?: string
 }
 
 const {
@@ -17,6 +19,7 @@ const {
   type = 'text',
   value,
   iconName,
+  errorMessage,
   ...rest
 } = Astro.props
 ---
@@ -27,7 +30,7 @@ const {
 >
   <Fragment set:html={label} />
   <Element
-    class:list={["input-input border rounded-lg border-border px-4 py-3 text-text placeholder:text-action-disabled"]}
+    class:list={["input-input border rounded-lg border-border px-4 py-3 text-text placeholder:text-action-disabled-text disabled:bg-action-disabled disabled:border-action-disabled-text disabled:text-action-disabled-text", { "border-error": errorMessage }]}
     {...rest}
     as="input"
     show={name}
@@ -38,20 +41,21 @@ const {
     {value}
   />
   {iconName && <Icon name={iconName} />}
+  {errorMessage && <Paragraph size="sm" text={errorMessage} />}
 </Label>
 
 <style>
   @reference "../styles/global.css";
 
   .input-input {
-    @apply flex w-full
-  }
-
-  .input {
-    @apply relative flex flex-col gap-1.5;
+    @apply flex w-full font-magistral;
   }
 
   .label-input {
     @apply text-text-brighter;
+  }
+
+  p {
+    @apply text-error font-semibold;
   }
 </style>

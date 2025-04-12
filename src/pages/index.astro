@@ -14,6 +14,7 @@ import CodeBlock from '../components/CodeBlock.astro';
 import List from '../components/List.astro';
 import ListItem from '../components/ListItem.astro';
 import Input from '../components/Input.astro';
+import Select from '../components/Select.astro';
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
@@ -141,7 +142,32 @@ import Input from '../components/Input.astro';
 			<ListItem publisher="Publisher2" ISBN="ISBN2" author="Author2" year="Year2" title="Book Item 2"></ListItem>
 		</List>
 	</div>
-	<div class="p-4 gap-4">
-		<Input label="Input Label" placeholder="Input Placeholder" />
+	<div class="p-4 flex flex-col gap-4">
+		<div class="flex gap-8">
+			<Input label="Input Label" value="Input Value" />
+			<Input label="Input Label2" placeholder="Input Placeholder" />
+		</div>
+		<div class="flex gap-8">
+			<Input label="Input Label3" disabled value="Input Value Disabled" />
+			<Input label="Input Label4" disabled placeholder="Input Placeholder Disabled" />
+		</div>
+		<div class="flex gap-8">
+			<Input label="Input Label5" errorMessage="Error" value="Input Value Error" />
+			<Input label="Input Label6" errorMessage="Error" placeholder="Input Placeholder Error" />
+		</div>
+	</div>
+	<div class="p-4 flex flex-col gap-4">
+		<div class="flex gap-8">
+			<Select label="Input Select Label" options={["Select Option 1", "Select Option 2"]} value="Input Value" />
+			<Select label="Input Select Label2" options={["Select Option 1", "Select Option 2"]} placeholder="Input Placeholder" />
+		</div>
+		<div class="flex gap-8">
+			<Select label="Input Select Label3" disabled options={["Select Option 1", "Select Option 2"]} value="Input Value Disabled" />
+			<Select label="Input Select Label4" disabled placeholder="Input Placeholder Disabled" />
+		</div>
+		<div class="flex gap-8">
+			<Select label="Input Select Label5" options={["Select Option 1", "Select Option 2"]} errorMessage="Error" value="Input Value Error" />
+			<Select label="Input Select Label6" options={["Select Option 1", "Select Option 2"]} errorMessage="Error" placeholder="Input Placeholder Error" />
+		</div>
 	</div>
 </Layout>
