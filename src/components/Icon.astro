@@ -10,7 +10,7 @@ interface Props extends HTMLAttributes<'svg'> {
 
 const { size = 'md', color = "var(--color-action)", name, ...rest } = Astro.props
 
-const icons = Object.values(await import.meta.glob('/src/assets/icons/*', { eager: true })).map(
+const icons = Object.values(await import.meta.glob('../assets/icons/*', { eager: true })).map(
   (file: unknown) => (file as { default: any }).default
 );
 
@@ -18,7 +18,7 @@ const FoundIcon = icons.find((icon: { src: (string | undefined)[] }) => icon.src
 ---
 
 <Element
-  class="icon"
+  class:list={["icon", { "w-2": size === 'xs' }, { "w-3": size === 'sm' }, { "w-4": size === 'md' }, { "w-5": size === 'lg' }, { "w-6": size === 'xl' }, { "w-20": size === 'huge' }]}
   xmlns="http://www.w3.org/2000/svg"
   viewBox={`0 0 ${FoundIcon.width} ${FoundIcon.height}`}
   as="svg"
@@ -29,29 +29,3 @@ const FoundIcon = icons.find((icon: { src: (string | undefined)[] }) => icon.src
 >
   <FoundIcon />
 </Element>
-
-<style>
-  @reference "../styles/global.css";
-  .size-xs {
-    @apply w-2;
-  }
-  .size-sm {
-    @apply w-3;
-  }
-
-  .size-md {
-    @apply w-4;
-  }
-
-  .size-lg {
-    @apply w-5;
-  }
-
-  .size-xl {
-    @apply w-6;
-  }
-
-  .size-huge {
-    @apply w-20;
-  }
-</style>

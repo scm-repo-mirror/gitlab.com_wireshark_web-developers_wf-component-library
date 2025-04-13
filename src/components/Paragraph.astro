@@ -22,7 +22,7 @@ const { text, size = "md", ...rest } = Astro.props
   <slot />
 </Element>
 
-<style>
+<style is:global>
   @reference "../styles/global.css";
 
   p {

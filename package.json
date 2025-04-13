@@ -1,7 +1,7 @@
 {
   "name": "wf-components",
   "type": "module",
-  "version": "0.0.1",
+  "version": "0.0.4",
   "author": "Angelo Spampinato",
   "keywords": [
     "wireshark",
@@ -10,8 +10,18 @@
     "web",
     "ui"
   ],
-  "license": "MIT",
+  "license": "GPL-2.0-or-later",
   "homepage": "https://wiresharkfoundation.org",
+  "main": "./index.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./src/types/index.d.ts",
+        "default": "./index.ts"
+      }
+    },
+    "./integration": "./src/integration/index.ts"
+  },
   "bugs": {
     "url": "https://gitlab.com/wireshark/web-developers/wf-component-library/-/issues"
   },
@@ -23,6 +33,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@tailwindcss/nesting": "^0.0.0-insiders.565cd3e",
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^5.6.1",
     "tailwindcss": "^4.1.0"
