@@ -10,7 +10,7 @@
     "web",
     "ui"
   ],
-  "license": "MIT",
+  "license": "CC-BY-NC-ND-4.0",
   "homepage": "https://wiresharkfoundation.org",
   "main": "./index.ts",
   "exports": {
