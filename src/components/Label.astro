@@ -4,14 +4,15 @@ import Element from './Element.astro'
 
 interface Props extends HTMLAttributes<'label'> {
   color?: 'default' | 'brighter' | undefined
-  disabled?: boolean | undefined
+  disabled?: string | boolean | null | undefined
 }
 
 const { color = 'default', disabled, ...rest } = Astro.props
+console.log(disabled, "label")
 ---
 
 <Element
-  class:list={["label", { "text-action-disabled-text": disabled }]}
+  class:list={["label", { "label-disabled": disabled === true }, "text-base text-text"]}
   as="label"
   {color}
   {...rest}
@@ -22,11 +23,7 @@ const { color = 'default', disabled, ...rest } = Astro.props
 <style>
   @reference "../styles/global.css";
   
-  .label {
-    @apply text-base text-text;
-  }
-
-  .color-brighter {
-    @apply text-text-brighter;
+  .label-disabled {
+    @apply text-action-disabled-text;
   }
 </style>

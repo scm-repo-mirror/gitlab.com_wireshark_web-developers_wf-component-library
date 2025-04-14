@@ -21,13 +21,15 @@ const {
   value,
   options,
   errorMessage,
+  disabled,
   ...rest
 } = Astro.props
 ---
 
 <Label
-  class:list={["select-label-input relative flex flex-col gap-3 w-full"]}
+  class:list={["text-text-brighter select-label-input relative flex flex-col gap-3 w-full"]}
   for={id}
+  {disabled}
 >
   <Fragment set:html={label} />
   <Element
@@ -64,10 +66,6 @@ const {
 
   .select-input {
     @apply flex w-full appearance-none rounded-md ring-offset-background font-magistral;
-  }
-
-  .select-label-input {
-    @apply text-text-brighter;
   }
 
   p {
