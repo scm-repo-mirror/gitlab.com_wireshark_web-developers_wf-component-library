@@ -7,11 +7,11 @@ interface Props extends HTMLAttributes<'label'> {
   disabled?: boolean | undefined
 }
 
-const { color = 'default', ...rest } = Astro.props
+const { color = 'default', disabled, ...rest } = Astro.props
 ---
 
 <Element
-  class:list="label"
+  class:list={["label", { "text-action-disabled-text": disabled }]}
   as="label"
   {color}
   {...rest}
