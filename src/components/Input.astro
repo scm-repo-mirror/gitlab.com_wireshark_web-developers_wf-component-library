@@ -20,16 +20,13 @@ const {
   value,
   iconName,
   errorMessage,
-  disabled,
   ...rest
 } = Astro.props
-// console.log(disabled, "input", rest)
 ---
 
 <Label
   class:list={["relative text-text-brighter flex flex-col gap-3 w-full"]}
   for={id}
-  {disabled}
 >
   <Fragment set:html={label} />
   <Element
