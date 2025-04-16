@@ -4,10 +4,9 @@ import Element from './Element.astro'
 
 interface Props extends HTMLAttributes<'label'> {
   color?: 'default' | 'brighter' | undefined
-  disabled?: string | boolean | null | undefined
 }
 
-const { color = 'default', disabled, ...rest } = Astro.props
+const { color = 'default', ...rest } = Astro.props
 ---
 
 <Element
@@ -24,5 +23,9 @@ const { color = 'default', disabled, ...rest } = Astro.props
   
   label:has(input:disabled), label:has(select:disabled) {
     @apply text-action-disabled-text;
+  }
+
+  .color-brighter {
+    @apply text-text-brighter;
   }
 </style>

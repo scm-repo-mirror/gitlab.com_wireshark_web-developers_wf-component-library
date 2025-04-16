@@ -37,7 +37,7 @@ const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/img/boo
 if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif}"`);
 ---
 
-<script define:vars={{ imgSrc, title, author, year, publisher, ISBN, date, publication }}>
+<script>
 
   document.querySelectorAll(".listItem").forEach((el) => {
     // Getting the last class which is the variant
@@ -47,8 +47,6 @@ if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in gl
 
     const variantType = variant[0].split("-")
 
-    console.log(variantType, variantType.includes("default" || "numbered"))
-
     if (variantType.includes("default")) {
       Array.from(el.children).forEach((el) => {
         if(el.classList.contains("border-container")) {
@@ -56,6 +54,8 @@ if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in gl
         }
       });
     } else if (variantType.includes("numbered")) {
+      el.classList.add("numbered-item")
+
       Array.from(el.children).forEach((el) => {
         if(el.classList.contains("border-container")) {
           el.classList.add("normal-border");
@@ -65,47 +65,47 @@ if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in gl
   });
 </script>
 
-<li class:list={["listItem flex flex-col gap-y-4", className]} {...rest}>
-  {author && year && (
-    <div class="flex flex-col sm:flex-row gap-6">
-      <div>
-        {imgSrc && <Image src={images[imgSrc]()} alt={title + "book by" + author} />}
-      </div>
-      <div class="justify-between flex flex-col">
+<li class:list={["listItem", {className}]} {...rest}>
+    {author && year && (
+      <div class="flex flex-col sm:flex-row gap-6">
         <div>
-          <Paragraph class="flex items-center justify-between w-full">
-            {author}, {year}
-          </Paragraph>
-          <Header as="h4">{title}</Header>
+          {imgSrc && <Image src={images[imgSrc]()} alt={title + "book by" + author} />}
         </div>
-        <div>
-          <Paragraph>{publisher}</Paragraph>
-          <Paragraph>{ISBN}</Paragraph>
+        <div class="justify-between flex flex-col">
+          <div>
+            <Paragraph class="flex items-center justify-between w-full">
+              {author}, {year}
+            </Paragraph>
+            <Header as="h4">{title}</Header>
+          </div>
+          <div>
+            <Paragraph>{publisher}</Paragraph>
+            <Paragraph>{ISBN}</Paragraph>
+          </div>
         </div>
       </div>
-    </div>
-  )}
-  {author && date && (
-    <div class="publication-container py-1.5 px-8 border-b border-b-border flex flex-col gap-1">
-      <Header as="h4">{title}</Header>
-      <div class="flex items-center">
-        <Paragraph class="font-semibold">{author}</Paragraph>
-        <span> </span>
-        <Paragraph>{date}</Paragraph>
-        <span> </span> 
-        <Paragraph>{publication}</Paragraph>
+    )}
+    {author && date && (
+      <div class="publication-container py-1.5 px-8 border-b border-b-border flex flex-col gap-1">
+        <Header as="h4">{title}</Header>
+        <div class="flex items-center">
+          <Paragraph class="font-semibold">{author}</Paragraph>
+          <span> </span>
+          <Paragraph>{date}</Paragraph>
+          <span> </span> 
+          <Paragraph>{publication}</Paragraph>
+        </div>
       </div>
-    </div>
-  )}
-  {!author && !year && (
-    <Header class="flex items-center justify-between w-full" as="h4">
-      {title}
-    </Header>
-    <div class="border-container" />
-    <div class="content text-text">
-      <slot />
-    </div>
-  )}
+    )}
+    {!author && !year && (
+      <Header class="flex items-center justify-between w-full" as="h4">
+        {title}
+      </Header>
+      <div class="border-container my-4" />
+      <div class="content text-text">
+        <slot />
+      </div>
+    )}
 </li>
 
 <style>
@@ -113,6 +113,23 @@ if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in gl
 
   .heading {
     @apply text-text;
+  }
+
+  .numbered-item > *:not(.border-container) {
+    @apply ml-52;
+  }
+
+  .numbered-item {
+    @apply ml-1 py-4;
+    counter-increment: list-counter;
+  }
+  .numbered-item::before {
+    @apply font-magistral text-text text-[40px] absolute left-0 right-0 text-center w-7 mt-2 ml-4;
+    content: counter(list-counter);
+  }
+
+  .numbered-item .border-container {
+    @apply my-2;
   }
 
   span {

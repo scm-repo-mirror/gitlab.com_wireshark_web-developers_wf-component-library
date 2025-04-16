@@ -5,7 +5,6 @@ import Icon from "./Icon.astro";
 
 interface Props extends HTMLAttributes<"a"> {
   disabled?: boolean | undefined;
-  dropdown?: boolean | undefined;
   size?: "sm" | "md" | "lg" | undefined;
   text?: string | undefined;
   iconName?: string | undefined;
@@ -16,7 +15,6 @@ const {
   href,
   size = "md",
   text,
-  dropdown,
   iconName,
   disabled,
   target = href?.startsWith('http') ? '_blank' : undefined,
@@ -36,7 +34,6 @@ const {
 >
   <Fragment set:html={text} />
   <slot />
-  {dropdown && <span class="separator" />}
   {iconName && <Icon size="xs" color="currentColor" name={iconName} />}
 </Element>
 
