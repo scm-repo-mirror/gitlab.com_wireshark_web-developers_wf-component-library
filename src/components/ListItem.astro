@@ -16,6 +16,7 @@ export interface Props {
   publication?: string;
   variant?: ListVariantOptions;
   imgSrc?: string;
+  label?: string;
   [key: string]: string | number | boolean | undefined;
 }
 
@@ -30,6 +31,7 @@ const {
   publication,
   variant,
   imgSrc,
+  label,
   ...rest
 } = Astro.props;
 
@@ -48,6 +50,7 @@ if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in gl
     const variantType = variant[0].split("-")
 
     if (variantType.includes("default")) {
+      el.classList.add("py-4")
       Array.from(el.children).forEach((el) => {
         if(el.classList.contains("border-container")) {
           el.classList.add("dashed-border");
@@ -97,7 +100,16 @@ if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in gl
         </div>
       </div>
     )}
-    {!author && !year && (
+    {label && (
+      <div class="result-item sm:py-1 py-2 flex sm:items-center items-start sm:flex-row flex-col">
+        <Paragraph class="font-semibold">
+          {label}
+        </Paragraph>
+        <div class="border-container border-t sm:w-28 w-full border-dashed sm:my-0 my-2 mx-0 sm:mx-4 border-border" />
+        <Paragraph><slot /></Paragraph>
+      </div>
+    )}
+    {!author && !label && !year && (
       <Header class="flex items-center justify-between w-full" as="h4">
         {title}
       </Header>
@@ -113,6 +125,10 @@ if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in gl
 
   .heading {
     @apply text-text;
+  }
+
+  .result-item .dashed-border {
+    @apply sm:w-28 w-full;
   }
 
   .numbered-item > *:not(.border-container) {
