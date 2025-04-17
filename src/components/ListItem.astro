@@ -102,11 +102,11 @@ if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in gl
     )}
     {label && (
       <div class="result-item sm:py-1 py-2 flex sm:items-center items-start sm:flex-row flex-col">
-        <Paragraph class="font-semibold">
+        <Paragraph class="font-semibold min-w-fit">
           {label}
         </Paragraph>
         <div class="border-container border-t sm:w-28 w-full border-dashed sm:my-0 my-2 mx-0 sm:mx-4 border-border" />
-        <Paragraph><slot /></Paragraph>
+        <Paragraph class="min-w-fit"><slot /></Paragraph>
       </div>
     )}
     {!author && !label && !year && (
@@ -132,7 +132,7 @@ if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in gl
   }
 
   .numbered-item > *:not(.border-container) {
-    @apply ml-52;
+    @apply ml-16 sm:ml-52;
   }
 
   .numbered-item {
@@ -140,7 +140,7 @@ if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in gl
     counter-increment: list-counter;
   }
   .numbered-item::before {
-    @apply font-magistral text-text text-[40px] absolute left-0 right-0 text-center w-7 mt-2 ml-4;
+    @apply font-magistral text-text text-2xl sm:text-[40px] absolute left-0 right-0 text-center w-7 mt-2;
     content: counter(list-counter);
   }
 
