@@ -1,7 +1,7 @@
 {
   "name": "wf-components",
   "type": "module",
-  "version": "0.0.12",
+  "version": "0.0.15",
   "author": "Angelo Spampinato",
   "keywords": [
     "wireshark",
@@ -28,9 +28,10 @@
   "description": "The official component library of the Wireshark Foundation",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && npm run copy-css",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "copy-css": "cp -R ./dist/_astro/*.css ./public/styles.css"
   },
   "dependencies": {
     "@tailwindcss/nesting": "^0.0.0-insiders.565cd3e",

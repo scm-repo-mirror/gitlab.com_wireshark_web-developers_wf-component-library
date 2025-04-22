@@ -6,6 +6,7 @@ import Icon from "./Icon.astro";
 interface Props extends HTMLAttributes<"a"> {
   disabled?: boolean | undefined;
   size?: "sm" | "md" | "lg" | undefined;
+  color?: "default" | "inverted" | undefined;
   text?: string | undefined;
   iconName?: string | undefined;
   href?: string | undefined;
@@ -16,6 +17,7 @@ const {
   size = "md",
   text,
   iconName,
+  color = "default",
   disabled,
   target = href?.startsWith('http') ? '_blank' : undefined,
   ...rest
@@ -23,7 +25,7 @@ const {
 ---
 
 <Element
-  class:list={["link", [{ disabled: disabled }]]}
+  class:list={["link", [{ disabled: disabled }], [{ "text-action": color === "default" }], [{ "text-text-inverted": color === "inverted" }]]}
   as="a"
   current={`/${Astro.params.page}/` === href}
   {size}
@@ -45,7 +47,7 @@ const {
   }
 
   .link {
-    @apply font-ubuntu-sans text-action hover:text-action-hover;
+    @apply font-ubuntu-sans hover:text-action-hover;
   }
   
   .size-sm {
