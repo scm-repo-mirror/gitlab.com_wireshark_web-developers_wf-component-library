@@ -38,7 +38,7 @@ const {
   <Fragment set:html={text} />
   <slot />
   {dropdown && <span class="separator" />}
-  <Icon size="xs" color="currentColor" name={iconName} />
+  {iconName && <Icon size="xs" color="currentColor" name={iconName} />}
 </Element>
 
 <style>
