@@ -5,7 +5,7 @@ import Icon from "./Icon.astro";
 
 interface Props extends HTMLAttributes<"a"> {
   disabled?: boolean | undefined;
-  size?: "sm" | "md" | "lg" | undefined;
+  size?: "xs" | "sm" | "md" | "lg" | undefined;
   color?: "default" | "inverted" | undefined;
   text?: string | undefined;
   iconName?: string | undefined;
@@ -50,6 +50,9 @@ const {
     @apply hover:text-action-hover;
   }
   
+  .size-xs {
+    @apply text-xs;
+  }
   .size-sm {
     @apply text-xs sm:text-sm;
   }
