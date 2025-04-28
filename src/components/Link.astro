@@ -4,12 +4,13 @@ import Element from "./Element.astro";
 import Icon from "./Icon.astro";
 
 interface Props extends HTMLAttributes<"a"> {
-  disabled?: boolean | undefined;
-  size?: "xs" | "sm" | "md" | "lg" | undefined;
-  color?: "default" | "inverted" | undefined;
-  text?: string | undefined;
-  iconName?: string | undefined;
-  href?: string | undefined;
+  disabled?: boolean;
+  size?: "xs" | "sm" | "md" | "lg";
+  color?: "default" | "inverted";
+  text?: string;
+  iconName?: string;
+  iconSize?: "xs" | "sm" | "md" | "lg" | "xl" | "huge";
+  href?: string;
 }
 
 const {
@@ -17,6 +18,7 @@ const {
   size = "md",
   text,
   iconName,
+  iconSize = "xs",
   color = "default",
   disabled,
   target = href?.startsWith('http') ? '_blank' : undefined,
@@ -36,7 +38,7 @@ const {
 >
   <Fragment set:html={text} />
   <slot />
-  {iconName && <Icon size="xs" color="currentColor" name={iconName} />}
+  {iconName && <Icon size={iconSize} color="currentColor" name={iconName} />}
 </Element>
 
 <style>
