@@ -6,14 +6,15 @@ interface Props extends HTMLAttributes<'p'> {
   size?: 'xs' | 'sm' | 'md' | 'lg' | undefined
   muted?: boolean | undefined
   text?: string | undefined
+  color?: string | undefined
 }
 
-const { text, size = "md", ...rest } = Astro.props
+const { text, color, size = "md", ...rest } = Astro.props
 
 ---
 
 <Element
-  class:list="paragraph"
+  class={`paragraph ${color ? color : "text-text"}`}
   as="p"
   size={size}
   {...rest}
@@ -24,10 +25,6 @@ const { text, size = "md", ...rest } = Astro.props
 
 <style is:global>
   @reference "../styles/global.css";
-
-  p {
-    @apply text-text
-  }
 
   p.size-xs {
     @apply text-xs;

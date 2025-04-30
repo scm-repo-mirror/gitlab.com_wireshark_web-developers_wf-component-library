@@ -1,7 +1,7 @@
 {
   "name": "wf-components",
   "type": "module",
-  "version": "0.0.30",
+  "version": "0.0.40",
   "author": "Angelo Spampinato",
   "keywords": [
     "wireshark",

@@ -31,7 +31,7 @@ const {
 >
   <Fragment set:html={label} />
   <Element
-    class:list={["input-input border border-border px-4 py-3 text-text placeholder:text-action-disabled-text disabled:bg-action-disabled disabled:border-action-disabled-text disabled:text-action-disabled-text", { "border-error": errorMessage }, { "rounded-lg": type !== "search" }, { "rounded-full": type === "search" }]}
+    class:list={["input-input border border-border px-4 py-3 text-text placeholder:text-action-disabled-text disabled:bg-action-disabled disabled:border-action-disabled-text disabled:text-action-disabled-text", { "border-error": errorMessage }, { "rounded-lg": type !== "search" }, { "rounded-full": type === "search" }, { "search": type === "search" }]}
     {...rest}
     as="input"
     show={name}
@@ -57,5 +57,9 @@ const {
 
   svg {
     @apply absolute left-4 top-1/2 -translate-y-1/2 text-text;
+  }
+
+  .search {
+    @apply pl-[3rem];
   }
 </style>
