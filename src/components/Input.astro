@@ -15,7 +15,7 @@ const {
   label,
   placeholder,
   name = label || placeholder,
-  id = name,
+  id,
   type = 'text',
   value,
   iconName,
@@ -35,7 +35,7 @@ const {
     {...rest}
     as="input"
     show={name}
-    id={name}
+    id={id}
     {name}
     {placeholder}
     {type}

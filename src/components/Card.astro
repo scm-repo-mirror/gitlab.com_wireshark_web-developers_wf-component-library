@@ -5,6 +5,7 @@ import Paragraph from './Paragraph.astro'
 import Element from './Element.astro'
 import Link from './Link.astro'
 import Icon from './Icon.astro'
+import { Image } from 'astro:assets'
 
 interface Props extends HTMLAttributes<'div'> {
   variant?: 'default' | 'download' | 'link' | 'blog' | 'youtube' | undefined
@@ -14,13 +15,43 @@ interface Props extends HTMLAttributes<'div'> {
   linkUrl?: string | undefined
   date?: string | undefined
   category?: string | undefined
+  class?: string | undefined
 }
 
-const { variant = "default", headline, subHeadline, linkText, linkUrl, date, category, ...rest } = Astro.props
+const { variant = "default", headline, subHeadline, linkText, linkUrl, date, class: className, category, ...rest } = Astro.props
+
+const placeholderId = `yt-${Math.random().toString(36).slice(2)}`;
 ---
 
+<script define:vars={{ placeholderId, linkUrl }}>
+  // This script is used to create a YouTube video placeholder that loads the video when clicked.
+  // setTimeout is used to ensure that the DOM is fully loaded before adding the event listener.
+  setTimeout(() => {
+    document.getElementById(placeholderId).addEventListener("click", function () {
+      const container = this;
+      let url = linkUrl;
+      // Add autoplay=1 to the YouTube URL
+      if (url && url.includes("youtube.com")) {
+        const hasQuery = url.includes("?");
+        url += (hasQuery ? "&" : "?") + "autoplay=1";
+      } else if (url && url.includes("youtu.be")) {
+        // Convert youtu.be short URL to embed and add autoplay
+        const videoId = url.split("/").pop();
+        url = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+      }
+      const iframe = document.createElement("iframe");
+      iframe.src = url;
+      iframe.className = "aspect-video mb-2";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      container.innerHTML = "";
+      container.appendChild(iframe);
+    });
+  }, 0);
+</script>
+
 <Element
-  class:list={["card", { "bg-action cursor-pointer": variant === "link" }]}
+  class:list={["card", className, { "bg-action cursor-pointer": variant === "link" }]}
   as="div"
   variant={variant}
   {...rest}
@@ -30,16 +61,16 @@ const { variant = "default", headline, subHeadline, linkText, linkUrl, date, cat
       <>
         <div>
           <Header as="h2">{headline}</Header>
-          {subHeadline && <Paragraph>{subHeadline}</Paragraph>}
+          {subHeadline && <Paragraph size="sm" text={subHeadline} />}
         </div>
-        {linkText && <Link size="sm" iconName="arrow-right" href={linkUrl} class="">{linkText}</Link>}
+        {linkText && <Link size="sm" iconName="arrow-right" href={linkUrl} class="flex gap-2">{linkText}</Link>}
       </>
     )}
     {variant === "link" && (
-      <Link class="h-full" href={linkUrl}>
+      <Link class="h-full flex gap-2" href={linkUrl}>
         <div class="h-full flex flex-col justify-between">
           <Header as="h4">{headline}</Header>
-          {subHeadline && <Paragraph>{subHeadline}</Paragraph>}
+          {subHeadline && <Paragraph size="sm" text={subHeadline} />}
         </div>
       </Link>
     )}
@@ -49,10 +80,10 @@ const { variant = "default", headline, subHeadline, linkText, linkUrl, date, cat
           <Icon name="download" color="currentColor" />
           <div class="pl-4">
             <Header as="h4">{headline}</Header>
-            {subHeadline && <Paragraph>{subHeadline}</Paragraph>}
+            {subHeadline && <Paragraph size="sm" text={subHeadline} />}
           </div>
         </div>
-        <Link size="sm" iconName="arrow-right" href={linkUrl} class="">{linkText}</Link>
+        <Link size="sm" iconName="arrow-right" href={linkUrl} class="flex gap-2">{linkText}</Link>
       </div>
     )}
     {variant === "blog" && (
@@ -63,18 +94,19 @@ const { variant = "default", headline, subHeadline, linkText, linkUrl, date, cat
           <Header as="h4">{headline}</Header>
         </div>
         <div>
-          {subHeadline && <Paragraph>{subHeadline}</Paragraph>}
-          <Link size="sm" iconName="arrow-right" href={linkUrl} class="mt-6">{linkText}</Link>
+          {subHeadline && <Paragraph size="sm" text={subHeadline} />}
+          <Link size="sm" iconName="arrow-right" href={linkUrl} class="mt-6 flex gap-2">{linkText}</Link>
         </div>
       </div>
     )}
     {variant === "youtube" && (
-    <div class="flex flex-col gap-y-3">
-      <iframe class="aspect-video mb-2" src={linkUrl} title="YouTube Video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen />
-      <Header class="" as="h6">{headline}</Header>
-      {subHeadline && <Paragraph size="sm">{subHeadline}</Paragraph>}
-    </div>
-  )}
+      <div class="flex flex-col gap-y-3 video-wrapper" id={placeholderId}>
+          {/* <iframe class="aspect-video mb-2" src={linkUrl} title="YouTube Video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen /> */}
+        <Image src="/src/assets/img/books/placeholder.png" width={200} height={200} alt="YouTube video placeholder" />
+        <Header class="" as="h6">{headline}</Header>
+        {subHeadline && <Paragraph size="sm" size="sm" text={subHeadline} />}
+      </div>
+    )}
   </div>
   <slot />
 </Element>

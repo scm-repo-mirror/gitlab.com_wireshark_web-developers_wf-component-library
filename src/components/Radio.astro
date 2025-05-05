@@ -1,0 +1,49 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Element from './Element.astro'
+import Label from './Label.astro'
+
+interface Props extends HTMLAttributes<'input'> {
+  disabled?: boolean | undefined
+  label?: string | undefined
+}
+
+const { label, name = label, disabled, id = name, ...rest } = Astro.props
+---
+
+<Label
+  class:list={["radio"]}
+  for={id}
+>
+  <Element
+    class:list={["radio-input", "peer", [{ disabled: disabled }]]}
+    as="input"
+    type="radio"
+    show={id}
+    {id}
+    {name}
+    {disabled}
+    {...rest}
+  />
+  <Fragment set:html={label} />
+</Label>
+
+<style>
+  @reference "../styles/global.css";
+
+  .radio {
+    @apply relative flex items-center gap-3;
+  }
+
+  input {
+    @apply relative shrink-0 appearance-none w-4 h-4 !p-2 rounded-full outline outline-action outline-offset-3;
+  }
+
+  .radio-input {
+     @apply border-action checked:bg-action;
+  }
+  .disabled {
+    @apply cursor-not-allowed checked:bg-action-disabled bg-transparent outline-action-disabled;
+  }
+
+</style>

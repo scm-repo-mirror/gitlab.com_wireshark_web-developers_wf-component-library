@@ -27,7 +27,7 @@ const {
 
 <Element
   class:list={["button", [{ disabled: disabled }]]}
-  as="button"
+  as={href ? "a" : "button"}
   current={`/${Astro.params.page}/` === href}
   {variant}
   {size}
@@ -44,7 +44,7 @@ const {
 <style>
   @reference "../styles/global.css";
 
-  button {
+  .button {
     @apply flex gap-3 font-magistral rounded-full px-5 py-1.5 items-center cursor-pointer w-fit h-fit;
   }
   
