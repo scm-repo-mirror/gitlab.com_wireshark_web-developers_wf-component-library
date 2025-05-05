@@ -11,6 +11,7 @@ interface Props extends HTMLAttributes<'div'> {
   variant?: 'default' | 'download' | 'link' | 'blog' | 'youtube' | undefined
   headline: string | undefined
   subHeadline?: string | undefined
+  placeholderImg?: string | ImageMetadata | Promise<{ default: ImageMetadata; }>
   linkText?: string | undefined
   linkUrl?: string | undefined
   date?: string | undefined
@@ -18,7 +19,7 @@ interface Props extends HTMLAttributes<'div'> {
   class?: string | undefined
 }
 
-const { variant = "default", headline, subHeadline, linkText, linkUrl, date, class: className, category, ...rest } = Astro.props
+const { variant = "default", headline, subHeadline, linkText, linkUrl, date, placeholderImg, class: className, category, ...rest } = Astro.props
 
 const placeholderId = `yt-${Math.random().toString(36).slice(2)}`;
 ---
@@ -101,8 +102,7 @@ const placeholderId = `yt-${Math.random().toString(36).slice(2)}`;
     )}
     {variant === "youtube" && (
       <div class="flex flex-col gap-y-3 video-wrapper" id={placeholderId}>
-          {/* <iframe class="aspect-video mb-2" src={linkUrl} title="YouTube Video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen /> */}
-        <Image src="/src/assets/img/books/placeholder.png" width={200} height={200} alt="YouTube video placeholder" />
+        <Image src={placeholderImg as string} width={200} height={200} alt="YouTube video placeholder" />
         <Header class="" as="h6">{headline}</Header>
         {subHeadline && <Paragraph size="sm" size="sm" text={subHeadline} />}
       </div>
