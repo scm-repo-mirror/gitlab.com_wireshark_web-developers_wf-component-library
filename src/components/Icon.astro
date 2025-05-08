@@ -14,18 +14,22 @@ const icons = Object.values(await import.meta.glob('../assets/icons/*', { eager:
   (file: unknown) => (file as { default: any }).default
 );
 
-const FoundIcon = icons.find((icon: { src: (string | undefined)[] }) => icon.src.includes(name));
+const FoundIcon = name ? icons.find((icon: any) => icon.src && icon.src.includes(name)) : undefined;
 ---
 
-<Element
-  class:list={["icon", { "w-2": size === 'xs' }, { "w-3": size === 'sm' }, { "w-4": size === 'md' }, { "w-5": size === 'lg' }, { "w-6": size === 'xl' }, { "w-14": size === 'huge' }]}
-  xmlns="http://www.w3.org/2000/svg"
-  viewBox={`0 0 ${FoundIcon.width} ${FoundIcon.height}`}
-  as="svg"
-  {size}
-  stroke={size === 'huge' ? 'var(--color-text-brighter)' : color}
-  overflow="visible"
-  {...rest}
->
-  {<FoundIcon />}
-</Element>
+{FoundIcon ? (
+  <Element
+    class:list={["icon", { "w-2": size === 'xs' }, { "w-3": size === 'sm' }, { "w-4": size === 'md' }, { "w-5": size === 'lg' }, { "w-6": size === 'xl' }, { "w-14": size === 'huge' }]}
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox={`0 0 ${FoundIcon.width} ${FoundIcon.height}`}
+    as="svg"
+    {size}
+    stroke={size === 'huge' ? 'var(--color-text-brighter)' : color}
+    overflow="visible"
+    {...rest}
+  >
+    <Fragment set:html={FoundIcon.raw} />
+  </Element>
+) : (
+  name && <Fragment set:html={`<!-- Icon "${name}" not found -->`} />
+)}
