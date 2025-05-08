@@ -5,13 +5,14 @@ import Element from "./Element.astro";
 
 interface Props extends HTMLAttributes<'ul'> {
   variant?: ListVariantOptions
+  class?: string
 }
 
-const { variant = "default", ...rest } = Astro.props
+const { variant = "default", class: className, ...rest } = Astro.props
 ---
 <!-- The last class needs to be the variant for the ListtItem component -->
 <Element
-  class:list={["list gap-6", { "border-t border-t-border": variant === "publication"}, { "pl-8 relative": variant === "numbered" }]}
+  class:list={["list gap-6", { "border-t border-t-border": variant === "publication"}, { "pl-8 relative": variant === "numbered" }, className]}
   as={variant === "numbered" ? "ol" : "ul"}
   variant={variant}
   {...rest}

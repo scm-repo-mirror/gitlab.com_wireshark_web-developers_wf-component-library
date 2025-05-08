@@ -1,7 +1,6 @@
 ---
 import Header from './Header.astro';
 import type { ListVariantOptions } from '../types/types';
-import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Paragraph from './Paragraph.astro';
 
@@ -35,8 +34,8 @@ const {
   ...rest
 } = Astro.props;
 
-const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/img/books/*.{jpeg,jpg,png,gif}');
-if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif}"`);
+// const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/img/books/*.{jpeg,jpg,png,gif}');
+// if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif}"`);
 ---
 
 <script>
@@ -72,7 +71,7 @@ if (imgSrc && !images[imgSrc]) throw new Error(`"${imgSrc}" does not exist in gl
     {author && year && (
       <div class="flex flex-col sm:flex-row gap-6">
         <div>
-          {imgSrc && <Image src={images[imgSrc]()} alt={title + "book by" + author} />}
+          {imgSrc && <img src={imgSrc} alt={title + "book by" + author} />}
         </div>
         <div class="justify-between flex flex-col">
           <div>
