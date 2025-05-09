@@ -71,18 +71,18 @@ const {
     {author && year && (
       <div class="flex flex-col sm:flex-row gap-6">
         <div>
-          {imgSrc && <img src={imgSrc} alt={title + "book by" + author} />}
+          {imgSrc && <img src={imgSrc} alt={title + "book by" + author} height={300} width={225} />}
         </div>
         <div class="justify-between flex flex-col">
           <div>
-            <Paragraph class="flex items-center justify-between w-full">
+            <Paragraph size="sm" class="flex items-center justify-between w-full">
               {author}, {year}
             </Paragraph>
-            <Header as="h4">{title}</Header>
+            <Header as="h6">{title}</Header>
           </div>
           <div>
-            <Paragraph>{publisher}</Paragraph>
-            <Paragraph>{ISBN}</Paragraph>
+            <Paragraph size="sm">{publisher}</Paragraph>
+            <Paragraph size="sm">{ISBN}</Paragraph>
           </div>
         </div>
       </div>

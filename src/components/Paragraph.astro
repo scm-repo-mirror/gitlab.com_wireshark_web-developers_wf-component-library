@@ -4,17 +4,18 @@ import Element from './Element.astro'
 
 interface Props extends HTMLAttributes<'p'> {
   size?: 'xs' | 'sm' | 'md' | 'lg' | undefined
+  class?: string | undefined
   muted?: boolean | undefined
   text?: string | undefined
   color?: string | undefined
 }
 
-const { text, color, size = "md", ...rest } = Astro.props
+const { class: className,text, color, size = "md", ...rest } = Astro.props
 
 ---
 
 <Element
-  class={`paragraph ${color ? color : "text-text"}`}
+  class={`paragraph ${color ? color : "text-text"} ${className}`}
   as="p"
   size={size}
   {...rest}

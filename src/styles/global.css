@@ -79,12 +79,31 @@
     h1, h2, h3, h4, h5, h6 {
         font-family: var(--font-magistral);
         line-height: 125%;
+        color: var(--color-text-headline)
     }
 
     p {
         font-family: var(--font-ubuntu-sans);
         font-size: var(--text-base); /* 1rem / 16px */
         line-height: 125%;
+        color: var(--color-text)
+    }
+
+    h1:hover, h2:hover, h3:hover, h4:hover, h5:hover, h6:hover {
+        font-family: var(--font-magistral);
+        line-height: 125%;
+        color: var(--color-action-hover)
+    }
+
+    a {
+        font-family: var(--font-ubuntu-sans);
+        font-size: var(--text-base); /* 1rem / 16px */
+        line-height: 125%;
+        color: var(--color-action);
+    }
+
+    a:hover {
+        color: var(--color-action-hover);
     }
 
     .dashed-border {
