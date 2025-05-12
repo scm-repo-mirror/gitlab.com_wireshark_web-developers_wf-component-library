@@ -27,7 +27,7 @@ const {
 ---
 
 <Element
-  class:list={["link", [{ disabled: disabled }], [{ "text-action": color === "default" }], [{ "text-text": color === "inverted" }], [{ "flex gap-x-2": !!iconName }]]}
+  class:list={["link", [{ disabled: disabled }], [{ "text-action": color === "default" }], [{ "text-text": color === "inverted" }], [{ "flex gap-2": !!iconName }]]}
   as="a"
   current={`/${Astro.params.page}/` === href}
   {size}
