@@ -89,6 +89,10 @@
         color: var(--color-text)
     }
 
+    ul, ol {
+        color: var(--color-text);
+    }
+
     h1:hover, h2:hover, h3:hover, h4:hover, h5:hover, h6:hover {
         font-family: var(--font-magistral);
         line-height: 125%;

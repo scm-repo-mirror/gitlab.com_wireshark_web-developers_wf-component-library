@@ -102,8 +102,11 @@ const placeholderId = `yt-${Math.random().toString(36).slice(2)}`;
       variant === "link" && (
         <Link class="h-full flex gap-2" href={linkUrl}>
           <div class="h-full flex flex-col justify-between">
-            <Header as="h4">{headline}</Header>
-            {subHeadline && <Paragraph size="sm" text={subHeadline} />}
+            <div>
+              <Header as="h4">{headline}</Header>
+              {subHeadline && <Paragraph size="sm" text={subHeadline} />}
+            </div>
+            {linkText && <Paragraph size="sm" text={linkText} />}
           </div>
         </Link>
       )
