@@ -1,13 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Ubuntu+Sans+Mono:ital,wght@0,400..700;1,400..700&display=swap');
+@font-face {
+    font-family: 'UbuntuSansMono';
+    src: url('/fonts/UbuntuSansMono-Regular.ttf') format('ttf'),
+         url('/fonts/UbuntuSansMono-Medium.ttf') format('ttf'),
+         url('/fonts/UbuntuSansMono-Bold.ttf') format('ttf'),
+         url('/fonts/UbuntuSansMono-SemiBold.ttf') format('ttf');
+    font-style: normal;
+    font-display: swap;
+}
 @import "tailwindcss";
 
 @theme {
-    --font-sans: 'Ubuntu Sans Mono', monospace;
+    --font-sans: 'UbuntuSansMono', monospace;
     --font-serif: 'magistral', sans-serif;
-    --font-mono: 'Ubuntu Sans Mono', monospace;
+    --font-mono: 'UbuntuSansMono', monospace;
 
     --font-magistral: 'magistral', sans-serif;
-    --font-ubuntu-sans: 'Ubuntu Sans Mono', sans-serif;
+    --font-ubuntu-sans: 'UbuntuSansMono', monospace;
 
     --color-action: var(--theme-color-action);
     --color-action-inverted: var(--theme-color-action-inverted);

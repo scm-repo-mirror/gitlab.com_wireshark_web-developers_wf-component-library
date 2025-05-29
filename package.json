@@ -1,7 +1,7 @@
 {
   "name": "wf-components",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "author": "Angelo Spampinato",
   "keywords": [
     "wireshark",
@@ -36,7 +36,7 @@
   "dependencies": {
     "@tailwindcss/nesting": "^0.0.0-insiders.565cd3e",
     "@tailwindcss/vite": "^4.1.0",
-    "astro": "^5.7.10",
+    "astro": "^5.8.0",
     "tailwindcss": "^4.1.0"
   },
   "repository": {

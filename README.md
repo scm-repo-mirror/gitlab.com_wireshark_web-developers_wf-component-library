@@ -1,6 +1,17 @@
-## 🦈 Wireshark Foundation Component Library
+# 🦈 Wireshark Foundation Component Library
 
 This is the official component library for the Wireshark Foundation. It's currently a work in progress and will be updated regularly.
+
+## Setup
+
+After installing this npm package, add the required css file to your site's `<head>` tag so that the components have the necessary styles:
+
+```
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/wf-components/public/styles.css"
+/>
+```
 
 ## 🧞 Commands
 
@@ -15,3 +26,7 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## Links
+**[Learn more about the Wireshark Foundation](https://wiresharkfoundation.org)**
+**[Wireshark homepage](https://wireshark.org)**
+**[Donate to support open-source packet analysis!](https://wiresharkfoundation.org/donate)**
