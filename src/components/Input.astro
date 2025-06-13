@@ -1,14 +1,15 @@
 ---
-import type { HTMLAttributes } from 'astro/types'
-import Element from './Element.astro'
-import Icon from './Icon.astro'
-import Label from './Label.astro'
-import Paragraph from './Paragraph.astro'
+import type { HTMLAttributes } from "astro/types";
+import Element from "./Element.astro";
+import Icon from "./Icon.astro";
+import Label from "./Label.astro";
+import Paragraph from "./Paragraph.astro";
 
-interface Props extends HTMLAttributes<'input'> {
-  label?: string
-  iconName?: string
-  errorMessage?: string
+interface Props extends HTMLAttributes<"input"> {
+  label?: string;
+  iconName?: string;
+  errorMessage?: string;
+  textarea?: boolean;
 }
 
 const {
@@ -16,12 +17,13 @@ const {
   placeholder,
   name = label || placeholder,
   id,
-  type = 'text',
+  type = "text",
   value,
   iconName,
   errorMessage,
+  textarea = false,
   ...rest
-} = Astro.props
+} = Astro.props;
 ---
 
 <Label
@@ -31,9 +33,15 @@ const {
 >
   <Fragment set:html={label} />
   <Element
-    class:list={["input-input border border-border px-4 py-3 text-text placeholder:text-action-disabled-text disabled:bg-action-disabled disabled:border-action-disabled-text disabled:text-action-disabled-text", { "border-error": errorMessage }, { "rounded-lg": type !== "search" }, { "rounded-full": type === "search" }, { "search": type === "search" }]}
+    class:list={[
+      "input-input border border-border px-4 py-3 text-text placeholder:text-action-disabled-text disabled:bg-action-disabled disabled:border-action-disabled-text disabled:text-action-disabled-text",
+      { "border-error": errorMessage },
+      { "rounded-lg": type !== "search" },
+      { "rounded-full": type === "search" },
+      { search: type === "search" },
+    ]}
     {...rest}
-    as="input"
+    as={textarea ? "textarea" : "input"}
     show={name}
     id={id}
     {name}
