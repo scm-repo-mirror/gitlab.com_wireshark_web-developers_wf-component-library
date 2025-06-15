@@ -1,6 +1,6 @@
 # 🦈 Wireshark Foundation Component Library
 
-This is the official component library for the Wireshark Foundation. It's currently a work in progress and will be updated regularly.
+This is the official component library for the Wireshark website, made by the Wireshark Foundation. It's currently a work in progress and will be updated regularly.
 
 ## Setup
 
@@ -27,6 +27,6 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
 ## Links
-**[Learn more about the Wireshark Foundation](https://wiresharkfoundation.org)**
-**[Wireshark homepage](https://wireshark.org)**
-**[Donate to support open-source packet analysis!](https://wiresharkfoundation.org/donate)**
+**[Learn more about the Wireshark Foundation](https://wiresharkfoundation.org)** <br/>
+**[Wireshark homepage](https://wireshark.org)** <br/>
+**[Donate to support open-source packet analysis!](https://wiresharkfoundation.org/donate)** <br/>

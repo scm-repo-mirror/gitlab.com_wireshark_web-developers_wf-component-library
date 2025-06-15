@@ -1,7 +1,7 @@
 {
   "name": "wf-components",
   "type": "module",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "author": "Angelo Spampinato",
   "keywords": [
     "wireshark",
@@ -25,7 +25,7 @@
   "bugs": {
     "url": "https://gitlab.com/wireshark/web-developers/wf-component-library/-/issues"
   },
-  "description": "The official component library of the Wireshark Foundation",
+  "description": "This is the official component library for the Wireshark website, made by the Wireshark Foundation. It's currently a work in progress and will be updated regularly.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && npm run copy-css",
